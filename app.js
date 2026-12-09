@@ -37,13 +37,13 @@ function home() {
 }
 
 /* ---------- UNIT ---------- */
-const TABL = { learn: 'Learn', explore: 'See it work', cards: 'Flashcards', practice: 'Practice', test: 'Unit test' };
+const TABL = { learn: 'Learn', explore: 'See it work', cards: 'Flashcards', practice: 'Practice', write: 'Write it', test: 'Unit test' };
 function unit(u, tab) {
   setAccent(u.color);
   store.set('lastUnit', u.id);
   tabs.innerHTML = `<a href="#home">← Units</a>` + C.TABS.filter(k => k !== 'explore' || u.explore).map(k => `<a href="#u-${u.id}-${k}" class="${k === tab ? 'on' : ''}">${k === 'explore' && u.explore.label ? esc(u.explore.label) : TABL[k]}</a>`).join('');
   main.innerHTML = `<div class="wrap"><div class="crumb"><span class="num sm">${esc(u.num)}</span><div><span class="muted">${esc(u.group || 'Unit ' + u.num)} · ${esc(semOf(u).name)}</span><h2>${esc(u.title)}</h2></div></div><div id="ub"></div></div>`;
-  ({ learn, explore, cards, practice, test })[tab](u, $('#ub'));
+  ({ learn, explore, cards, practice, write, test })[tab](u, $('#ub'));
 }
 
 function learn(u, ub) {
@@ -129,6 +129,64 @@ function practice(u, ub) {
   };
   $('#mReset').onclick = () => { stats = {}; missed = []; store.set(key, stats); store.set(mkey, missed); drawM(); drawChips(); };
   drawM(); next();
+}
+
+
+/* ---------- WRITE IT: free response (typed answers + proofs) ---------- */
+const wState = {};
+function write(u, ub) {
+  const st = wState[u.id] = wState[u.id] || { mode: 'answers', proof: 0, right: 0, tried: 0 };
+  const proofs = u.proofs || [];
+  ub.innerHTML = `<p class="muted">Practice for a test that is <b>not</b> multiple choice: type your own answers, and write proofs before you look at a model.</p>
+  <div class="chips" role="group" aria-label="Mode"><button class="chip" data-m="answers" aria-pressed="${st.mode === 'answers'}">Type the answer</button>${proofs.length ? `<button class="chip" data-m="reasons" aria-pressed="${st.mode === 'reasons'}">Fill in the reasons</button><button class="chip" data-m="scratch" aria-pressed="${st.mode === 'scratch'}">Write a proof from scratch</button>` : ''}</div><div id="wBox"></div>`;
+  $$('[data-m]').forEach(b => b.addEventListener('click', () => { st.mode = b.dataset.m; write(u, ub); }));
+  const box = $('#wBox');
+  if (st.mode === 'answers') return writeAnswers(u, box, st);
+  const pickRow = `<div class="chips" aria-label="Proofs">${proofs.map((p, i) => `<button class="chip" data-p="${i}" aria-pressed="${i === st.proof}">${esc(p.title)}</button>`).join('')}</div>`;
+  const p = proofs[st.proof];
+  const head = `<p><b>Given:</b> ${esc(p.given)}<br><b>Prove:</b> ${esc(p.prove)}</p>${p.fig || ''}`;
+  if (st.mode === 'reasons') {
+    const opts = [...C.REASONS].sort();
+    box.innerHTML = pickRow + `<div class="panel proofbox">${head}<table class="proof"><thead><tr><th>#</th><th>Statement</th><th>Reason</th></tr></thead><tbody>${p.steps.map(([sm], i) => `<tr><td>${i + 1}</td><td>${esc(sm)}</td><td><select data-r="${i}" aria-label="Reason for step ${i + 1}"><option value="">Choose a reason…</option>${opts.map(o => `<option>${esc(o)}</option>`).join('')}</select><div class="rfb" id="rfb${i}"></div></td></tr>`).join('')}</tbody></table>
+    <div class="stepper"><button class="pri" id="rCheck">Check my reasons</button><button class="ghost" id="rReset">Clear</button></div><div id="rSum" aria-live="polite"></div></div>`;
+    $('#rCheck').onclick = () => {
+      let ok = 0;
+      p.steps.forEach(([, rs], i) => {
+        const v = $(`[data-r="${i}"]`).value, good = v === rs, alt = !good && v && C.sameGroup(v, rs);
+        if (good || alt) ok++;
+        $('#rfb' + i).innerHTML = !v ? `<span class="wrong">Pick a reason.</span> <span class="muted">Answer: ${esc(rs)}</span>` : good ? '<span class="right">✓</span>' : alt ? `<span class="right">✓ OK</span> <span class="muted">(the model uses: ${esc(rs)})</span>` : `<span class="wrong">✗</span> <span class="muted">Should be: ${esc(rs)}</span>`;
+      });
+      $('#rSum').innerHTML = `<div class="fb ${ok === p.steps.length ? 'good' : 'badfb'}"><b>${ok} of ${p.steps.length} reasons right.</b> ${ok === p.steps.length ? 'Nice. Try writing this one from scratch next.' : 'Read the corrections, then clear and try again.'}</div>`;
+    };
+    $('#rReset').onclick = () => write(u, ub);
+  } else {
+    box.innerHTML = pickRow + `<div class="grid2"><div class="panel proofbox">${head}<p class="muted">Write each step on paper or below, then reveal the model. The model has ${p.steps.length} steps; yours can differ and still be right if every reason is valid.</p><table class="proof"><thead><tr><th>#</th><th>Statement</th><th>Reason</th></tr></thead><tbody>${p.steps.map((_, i) => `<tr><td>${i + 1}</td><td><textarea rows="1" aria-label="Statement ${i + 1}"></textarea></td><td><textarea rows="1" aria-label="Reason ${i + 1}"></textarea></td></tr>`).join('')}</tbody></table>
+    <button class="pri" id="sShow">Show the model proof</button></div><div class="panel soft" id="sModel" aria-live="polite"><h3>Model proof</h3><p class="muted">Hidden until you have tried it.</p><h3 style="margin-top:14px">Checklist</h3><ul><li>Step 1 lists the Given.</li><li>Look for free pieces: shared side (Reflexive), vertical angles, parallel-line angles, midpoint/bisector halves.</li><li>Name the shortcut (SSS, SAS, ASA, AAS, HL) only once all three parts are listed.</li><li>CPCTC comes after the triangles are congruent.</li><li>The last statement is the Prove, with a definition or converse as its reason.</li></ul></div></div>`;
+    $('#sShow').onclick = () => { $('#sModel').innerHTML = `<h3>Model proof</h3><table class="proof"><thead><tr><th>#</th><th>Statement</th><th>Reason</th></tr></thead><tbody>${p.steps.map(([sm, rs], i) => `<tr><td>${i + 1}</td><td>${esc(sm)}</td><td>${esc(rs)}</td></tr>`).join('')}</tbody></table><p class="muted">Compare reason by reason. Substitution and Transitive are often interchangeable; theorem vs. converse is not.</p>`; };
+  }
+  $$('[data-p]').forEach(b => b.addEventListener('click', () => { st.proof = +b.dataset.p; write(u, ub); }));
+}
+function writeAnswers(u, box, st) {
+  const pool = () => u.qs.concat(C.genAll(u)).filter(q => C.typeable(q.a));
+  let q = null;
+  const next = () => {
+    const P = pool();
+    q = P[Math.floor(Math.random() * P.length)];
+    box.innerHTML = `<div class="grid2"><div class="panel"><span class="tag">${esc(u.topics[q.t])}</span><div class="q">${esc(q.q)}</div>${figOf(q)}
+    <label for="wIn" class="muted">Your answer (numbers are enough: for "x = 4 or x = −2" type 4, −2; for a point type 3, −1; fractions like 5/2 are fine)</label>
+    <div class="stepper"><input id="wIn" type="text" autocomplete="off" inputmode="text" class="tin"><button class="pri" id="wGo">Check</button></div><div id="wFb" aria-live="polite"></div></div>
+    <div class="panel soft"><h3>This session</h3><div class="big">${st.right}<small>/ ${st.tried}</small></div><p class="muted">Work it out on paper first, like the real test. Show your steps there; type only the final answer here.</p></div></div>`;
+    const go = () => {
+      const v = $('#wIn').value.trim(); if (!v) return;
+      const ok = C.checkAnswer(v, q.a); st.tried++; if (ok) st.right++;
+      $('#wIn').disabled = true; $('#wGo').disabled = true;
+      $('#wFb').innerHTML = `<div class="fb ${ok ? 'good' : 'badfb'}"><b>${ok ? 'Correct!' : 'Not quite.'}</b> Answer: <b>${esc(q.a)}</b>. ${esc(q.e)}</div><div class="stepper">${ok ? '' : '<button class="ghost" id="wMine">I had it right (count it)</button>'}<button class="pri" id="wNext">Next →</button></div>`;
+      if (!ok) $('#wMine').onclick = () => { st.right++; $('#wMine').remove(); };
+      $('#wNext').onclick = next; $('#wNext').focus();
+    };
+    $('#wGo').onclick = go; $('#wIn').addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); $('#wIn').focus();
+  };
+  next();
 }
 
 function test(u, ub) {

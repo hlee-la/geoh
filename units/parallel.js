@@ -95,6 +95,21 @@ const Q = [
 ['proofs', 'Given m ∥ n and m∠1 = 112°. A student writes "m∠5 = 112° by the Alternate Interior Angles Theorem." What is wrong?', ['∠1 and ∠5 are corresponding angles, so the reason should be the Corresponding Angles Postulate', 'm∠5 should be 68°', 'The lines must be proved parallel first', 'Nothing is wrong'], 'The measure is right, but ∠1 and ∠5 are in the same position at each crossing: corresponding.', F.transversal()],
 ];
 
+
+const TRI45 = `<svg viewBox="0 0 320 130" class="qsvg" role="img" aria-label="Triangle between parallel lines a and b; angles 4, 1, 5 along line a and 2, 3 at the bottom"><g stroke="currentColor" stroke-width="2.2" fill="none"><path d="M20 20H300M20 110H300"/><path d="M90 110L150 20L230 110"/></g>${F.txt(150, 40, '1')}${F.txt(108, 102, '2')}${F.txt(210, 102, '3')}${F.txt(122, 34, '4')}${F.txt(180, 34, '5')}${F.txt(310, 24, 'a', { it: 1 })}${F.txt(310, 114, 'b', { it: 1 })}</svg>`;
+const PROOFS = [
+  { id: 'p8', title: 'Parallel lines → supplementary angles', given: 'm ∥ n', prove: '∠1 and ∠7 are supplementary', fig: F.transversal(),
+    steps: [['m ∥ n', 'Given'], ['∠1 ≅ ∠5', 'Corresponding Angles Postulate'], ['m∠1 = m∠5', 'Definition of congruent angles'], ['∠5 and ∠7 form a linear pair', 'Definition of a linear pair'], ['m∠5 + m∠7 = 180°', 'Linear Pair Postulate'], ['m∠1 + m∠7 = 180°', 'Substitution Property'], ['∠1 and ∠7 are supplementary', 'Definition of supplementary angles']] },
+  { id: 'p9', title: 'Congruent angles → parallel lines', given: '∠2 ≅ ∠7', prove: 'm ∥ n', fig: F.transversal({ par: false }),
+    steps: [['∠2 ≅ ∠7', 'Given'], ['∠2 ≅ ∠3', 'Vertical Angles Theorem'], ['∠3 ≅ ∠7', 'Transitive Property of Congruence'], ['m ∥ n', 'Converse of the Corresponding Angles Postulate']] },
+  { id: 'p9b', title: 'Supplementary angles → parallel lines', given: '∠4 and ∠6 are supplementary', prove: 'm ∥ n', fig: F.transversal({ par: false }),
+    steps: [['∠4 and ∠6 are supplementary', 'Given'], ['∠4 and ∠3 form a linear pair', 'Definition of a linear pair'], ['∠4 and ∠3 are supplementary', 'Linear Pair Postulate'], ['∠3 ≅ ∠6', 'Congruent Supplements Theorem'], ['m ∥ n', 'Converse of the Alternate Interior Angles Theorem']] },
+  { id: 'p13', title: 'Review #13 (triangle angle sum)', given: 'a ∥ b', prove: 'm∠1 + m∠2 + m∠3 = 180°', fig: TRI45,
+    steps: [['a ∥ b', 'Given'], ['∠4 ≅ ∠2 and ∠5 ≅ ∠3', 'Alternate Interior Angles Theorem'], ['m∠4 = m∠2 and m∠5 = m∠3', 'Definition of congruent angles'], ['m∠4 + m∠1 + m∠5 = 180°', 'Definition of a straight angle'], ['m∠2 + m∠1 + m∠3 = 180°', 'Substitution Property'], ['m∠1 + m∠2 + m∠3 = 180°', 'Commutative Property of Addition']] },
+  { id: 'p14', title: 'Review #14 (exterior angle)', given: 'a ∥ b, with ∠3 the exterior angle at the bottom right and ∠6 the interior angle beside it', prove: 'm∠1 + m∠2 = m∠3',
+    steps: [['a ∥ b', 'Given'], ['m∠1 + m∠2 + m∠6 = 180°', 'Triangle Angle Sum Theorem'], ['∠6 and ∠3 form a linear pair', 'Definition of a linear pair'], ['m∠6 + m∠3 = 180°', 'Linear Pair Postulate'], ['m∠1 + m∠2 + m∠6 = m∠6 + m∠3', 'Substitution Property'], ['m∠1 + m∠2 = m∠3', 'Subtraction Property of Equality']] }
+];
+
 const GENS = [
 ['transversal', r => {
   const [name, list, rel] = pk(r, PAIRS.slice(0, 5)), [a, b] = pk(r, list), sw = r() < .5, A = sw ? b : a, B = sw ? a : b;
@@ -150,7 +165,7 @@ GEOH.units.push({
   summary: 'Linear pairs, vertical, complementary and supplementary angles; transversal angle pairs; parallel-line proofs; slopes of parallel and perpendicular lines.',
   goals: ['Use linear pairs, vertical angles, complements and supplements to find missing angles', 'Name corresponding, alternate interior, alternate exterior and same-side interior angles', 'Solve for x when parallel lines create congruent or supplementary angles', 'Choose the theorem or its converse as the reason in a proof', 'Write equations of parallel and perpendicular lines'],
   topics: { pairs: 'Angle pairs', transversal: 'Transversals', proofs: 'Parallel-line proofs', slopes: 'Parallel & perpendicular slopes' },
-  lessons: LESSONS, cards: CARDS, questions: Q, gens: GENS,
+  lessons: LESSONS, cards: CARDS, questions: Q, gens: GENS.concat(C.proofGens(PROOFS, 'proofs')), proofs: PROOFS,
   explore: { label: 'Transversal lab', html: EXPLORE, init() {
     const opts = PAIRS.flatMap(([n, list, rel, why]) => list.map(([a, b]) => ({ n, a, b, rel, why })));
     $('#tPair').innerHTML = opts.map((o, i) => `<option value="${i}">∠${o.a} and ∠${o.b}: ${o.n}</option>`).join('');

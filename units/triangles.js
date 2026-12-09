@@ -83,6 +83,38 @@ const Q = [
 ['proofs', 'AF ⊥ FC, BE ⊥ DE, FA ≅ DE and AB ≅ CD. After proving △AFC ≅ △DEB by HL, how do you get AF ∥ DE?', ['∠A ≅ ∠D by CPCTC, then the Converse of the Alternate Interior Angles Theorem', '∠A ≅ ∠D by CPCTC, then the Alternate Interior Angles Theorem', 'AF ≅ DE, so they are parallel', 'All right angles are congruent'], 'You are proving lines parallel, so you need the converse.']
 ];
 
+
+const S = F.shape;
+const PROOFS = [
+  { id: 'p16', title: 'Review #16', given: '∠T ≅ ∠Z, ∠TXY ≅ ∠ZYX', prove: '△TXY ≅ △ZYX',
+    fig: S({ X: [60, 30], T: [260, 30], Y: [60, 190], Z: [260, 190] }, ['XT', 'XY', 'YZ', 'XZ', 'YT']),
+    steps: [['∠T ≅ ∠Z; ∠TXY ≅ ∠ZYX', 'Given'], ['XY ≅ YX', 'Reflexive Property of Congruence'], ['△TXY ≅ △ZYX', 'AAS']] },
+  { id: 'p17', title: 'Review #17', given: 'RS ≅ RT, ∠S ≅ ∠T', prove: '△RSV ≅ △RTU',
+    fig: S({ R: [70, 20], S: [70, 200], T: [300, 110], V: [162, 56], U: [70, 119] }, ['RS', 'RT', 'SV', 'TU'], { lab: { V: [4, -14], U: [-14, 0] } }),
+    steps: [['RS ≅ RT; ∠S ≅ ∠T', 'Given'], ['∠R ≅ ∠R', 'Reflexive Property of Congruence'], ['△RSV ≅ △RTU', 'ASA']] },
+  { id: 'p18', title: 'Review #18', given: 'AB ≅ CD, AC ≅ BD', prove: '△ABC ≅ △DCB',
+    fig: S({ A: [40, 190], B: [40, 40], C: [280, 40], D: [280, 190] }, ['AB', 'BC', 'CD', 'DA', 'AC', 'BD']),
+    steps: [['AB ≅ CD; AC ≅ BD', 'Given'], ['BC ≅ CB', 'Reflexive Property of Congruence'], ['△ABC ≅ △DCB', 'SSS']] },
+  { id: 'p19', title: 'Review #19', given: 'AB ≅ CB, AD ≅ CD', prove: 'BD bisects ∠ABC and ∠ADC',
+    fig: S({ A: [40, 110], B: [160, 30], C: [280, 110], D: [160, 190] }, ['AB', 'BC', 'CD', 'DA', 'BD'], { ticks: { AB: 1, BC: 1, AD: 2, CD: 2 } }),
+    steps: [['AB ≅ CB; AD ≅ CD', 'Given'], ['BD ≅ BD', 'Reflexive Property of Congruence'], ['△ABD ≅ △CBD', 'SSS'], ['∠ABD ≅ ∠CBD and ∠ADB ≅ ∠CDB', 'CPCTC'], ['BD bisects ∠ABC and ∠ADC', 'Definition of angle bisector']] },
+  { id: 'p20', title: 'Review #20', given: 'T is the midpoint of GU, GI ∥ SU', prove: 'T is the midpoint of SI',
+    fig: S({ G: [140, 20], I: [280, 40], T: [145, 110], U: [150, 200], S: [10, 180] }, ['GI', 'GU', 'SI', 'SU'], { lab: { T: [16, 0], S: [4, 18] } }),
+    steps: [['T is the midpoint of GU; GI ∥ SU', 'Given'], ['GT ≅ UT', 'Definition of midpoint'], ['∠G ≅ ∠U', 'Alternate Interior Angles Theorem'], ['∠GTI ≅ ∠UTS', 'Vertical Angles Theorem'], ['△GTI ≅ △UTS', 'ASA'], ['IT ≅ ST', 'CPCTC'], ['T is the midpoint of SI', 'Definition of midpoint']] },
+  { id: 'p21', title: 'Review #21', given: 'CD ⊥ AB, AC ≅ CB', prove: 'CD bisects ∠ACB',
+    fig: S({ A: [30, 170], B: [290, 170], C: [160, 50], D: [160, 170] }, ['AB', 'AC', 'BC', 'CD'], { right: [['B', 'D', 'C']], lab: { D: [0, 16] } }),
+    steps: [['CD ⊥ AB; AC ≅ CB', 'Given'], ['∠ADC and ∠BDC are right angles', 'Definition of perpendicular lines'], ['△ADC and △BDC are right triangles', 'Definition of a right triangle'], ['CD ≅ CD', 'Reflexive Property of Congruence'], ['△ADC ≅ △BDC', 'HL'], ['∠ACD ≅ ∠BCD', 'CPCTC'], ['CD bisects ∠ACB', 'Definition of angle bisector']] },
+  { id: 'p23', title: 'Review #23', given: 'GH ≅ JK, ∠G ≅ ∠K, GO ≅ MK', prove: '△HNJ is isosceles',
+    fig: S({ G: [20, 160], H: [110, 160], J: [210, 160], K: [300, 160], O: [80, 40], M: [240, 40], N: [160, 114] }, ['GK', 'GO', 'OJ', 'KM', 'MH'], { lab: { H: [0, 18], J: [0, 18], N: [0, -16] } }),
+    steps: [['GH ≅ JK; ∠G ≅ ∠K; GO ≅ MK', 'Given'], ['GH = JK', 'Definition of congruent segments'], ['GH + HJ = JK + HJ', 'Addition Property of Equality'], ['GH + HJ = GJ and HJ + JK = HK', 'Segment Addition Postulate'], ['GJ = HK', 'Substitution Property'], ['GJ ≅ HK', 'Definition of congruent segments'], ['△GOJ ≅ △KMH', 'SAS'], ['∠OJG ≅ ∠MHK', 'CPCTC'], ['NH ≅ NJ', 'Converse of the Base Angles Theorem'], ['△HNJ is isosceles', 'Definition of isosceles triangle']] },
+  { id: 'p26', title: 'Review #26', given: 'PS ≅ RS, ∠PSQ ≅ ∠RSQ', prove: 'QT bisects ∠PTR',
+    fig: S({ Q: [160, 20], P: [40, 70], R: [280, 70], T: [160, 95], S: [160, 200] }, ['PQ', 'QR', 'PS', 'RS', 'QS', 'PT', 'RT'], { lab: { T: [14, 10] } }),
+    steps: [['PS ≅ RS; ∠PSQ ≅ ∠RSQ', 'Given'], ['ST ≅ ST', 'Reflexive Property of Congruence'], ['△PST ≅ △RST', 'SAS'], ['∠PTS ≅ ∠RTS', 'CPCTC'], ['∠PTQ and ∠PTS form a linear pair; ∠RTQ and ∠RTS form a linear pair', 'Definition of a linear pair'], ['∠PTQ ≅ ∠RTQ', 'Congruent Supplements Theorem'], ['QT bisects ∠PTR', 'Definition of angle bisector']] },
+  { id: 'p27', title: 'Review #27', given: 'AC ≅ BD, AD ≅ BC', prove: '△DXC is isosceles',
+    fig: S({ A: [40, 40], B: [280, 40], C: [220, 170], D: [100, 170], X: [160, 127] }, ['AB', 'BC', 'CD', 'DA', 'AC', 'BD'], { lab: { X: [0, -16] } }),
+    steps: [['AC ≅ BD; AD ≅ BC', 'Given'], ['DC ≅ CD', 'Reflexive Property of Congruence'], ['△ADC ≅ △BCD', 'SSS'], ['∠ACD ≅ ∠BDC', 'CPCTC'], ['XD ≅ XC', 'Converse of the Base Angles Theorem'], ['△DXC is isosceles', 'Definition of isosceles triangle']] }
+];
+
 const GENS = [
 ['angles', r => {
   const A = ri(r, 25, 85), B = ri(r, 25, 175 - A - 20), X = 180 - A - B;
@@ -135,7 +167,7 @@ GEOH.units.push({
   summary: 'Triangle angle sum and exterior angles, isosceles and equilateral triangles, the triangle inequality, SSS/SAS/ASA/AAS/HL and CPCTC proofs.',
   goals: ['Find missing angles with the angle sum and the Exterior Angle Theorem, and check quadratic answers', 'Use the Base Angles Theorem and its converse in isosceles and equilateral triangles', 'Decide if three lengths make a triangle and find the range of a third side', 'Choose SSS, SAS, ASA, AAS or HL, and spot the reflexive side or vertical angles', 'Finish a proof with CPCTC and the right definition or converse'],
   topics: { angles: 'Triangle angles', isosceles: 'Isosceles & equilateral', inequality: 'Triangle inequality', congruence: 'Congruence shortcuts', proofs: 'Congruence proofs & CPCTC' },
-  lessons: LESSONS, cards: CARDS, questions: Q, gens: GENS,
+  lessons: LESSONS, cards: CARDS, questions: Q, gens: GENS.concat(C.proofGens(PROOFS, 'proofs')), proofs: PROOFS,
   explore: { label: 'Triangle builder', html: EXPLORE, init() {
     const draw = () => {
       const a = +$('#ba').value, b = +$('#bb').value, c = +$('#bc').value;

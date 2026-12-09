@@ -103,6 +103,21 @@ const Q = [
 ['proofs', '"AB = AB" is justified by the', ['Reflexive Property', 'Symmetric Property', 'Transitive Property', 'Segment Addition Postulate'], 'Anything equals itself.']
 ];
 
+
+const PROOFS = [
+  { id: 'p9', title: 'Review #9 (GE bisects ∠FGH)', given: 'GE is in the interior of ∠FGH, m∠FGE = 64°, m∠FGH = 128°', prove: 'GE bisects ∠FGH',
+    fig: F.rays([[150, 'F'], [95, 'E'], [22, 'H']], { v: 'G', aria: 'Rays GF, GE and GH' }),
+    steps: [['GE is in the interior of ∠FGH; m∠FGE = 64°; m∠FGH = 128°', 'Given'], ['m∠FGE + m∠EGH = m∠FGH', 'Angle Addition Postulate'], ['64° + m∠EGH = 128°', 'Substitution Property'], ['m∠EGH = 64°', 'Subtraction Property of Equality'], ['m∠FGE = m∠EGH', 'Substitution Property'], ['∠FGE ≅ ∠EGH', 'Definition of congruent angles'], ['GE bisects ∠FGH', 'Definition of angle bisector']] },
+  { id: 'p10', title: 'Review #10 (B is the midpoint of AC)', given: 'B is on AC, AB = 5x + 3, BC = 13y + x, AC = 32y, y = ⅓x', prove: 'B is the midpoint of AC',
+    fig: F.seg([[0, 'A', '5x + 3'], [0.5, 'B', '13y + x'], [1, 'C']]),
+    steps: [['B is on AC; AB = 5x + 3; BC = 13y + x; AC = 32y; y = ⅓x', 'Given'], ['AB + BC = AC', 'Segment Addition Postulate'], ['5x + 3 + 13y + x = 32y', 'Substitution Property'], ['5x + 3 + 13(⅓x) + x = 32(⅓x)', 'Substitution Property'], ['x = 9', 'Algebra (combine like terms and solve)'], ['AB = 48 and BC = 48', 'Substitution Property'], ['AB = BC', 'Transitive Property'], ['B is the midpoint of AC', 'Definition of midpoint']] },
+  { id: 'pmid', title: 'Midpoint algebra proof', given: 'M is the midpoint of LN, LM = 2x + 5, MN = 4x − 7', prove: 'x = 6',
+    steps: [['M is the midpoint of LN; LM = 2x + 5; MN = 4x − 7', 'Given'], ['LM = MN', 'Definition of midpoint'], ['2x + 5 = 4x − 7', 'Substitution Property'], ['12 = 2x', 'Subtraction Property of Equality'], ['6 = x', 'Division Property of Equality'], ['x = 6', 'Symmetric Property']] },
+  { id: 'pseg', title: 'Segment proof', given: 'A, B, C, D are collinear in that order; AB = CD', prove: 'AC = BD',
+    fig: F.seg([[0, 'A'], [0.3, 'B'], [0.7, 'C'], [1, 'D']]),
+    steps: [['AB = CD', 'Given'], ['AB + BC = CD + BC', 'Addition Property of Equality'], ['AB + BC = AC and BC + CD = BD', 'Segment Addition Postulate'], ['AC = BD', 'Substitution Property']] }
+];
+
 const GENS = [
 ['sequences', r => {
   const j = ri(r, 2, 15), k = j + ri(r, 3, 7), d = nz(r, -40, 40) / pk(r, [1, 2, 4, 10]), aj = ri(r, -300, 300), ak = aj + d * (k - j);
@@ -167,7 +182,7 @@ GEOH.units.push({
   summary: 'Naming points, lines, planes, rays and angles; converses and counterexamples; arithmetic and geometric sequences; midpoints, bisectors and algebraic proofs.',
   goals: ['Name lines, rays, segments and angles correctly, and spot collinear and coplanar points', 'Write a converse, judge true or false, and give a real counterexample', 'Find d or r from any two terms (no guess and check) and write an explicit formula', 'Use segment addition, midpoints and angle bisectors, and check quadratic answers', 'Write two-column proofs with the properties of equality and definitions'],
   topics: { naming: 'Points, lines & planes', logic: 'Conditionals & logic', sequences: 'Sequences', segments: 'Segments & midpoints', angles: 'Angles & bisectors', proofs: 'Algebraic proofs' },
-  lessons: LESSONS, cards: CARDS, questions: Q, gens: GENS,
+  lessons: LESSONS, cards: CARDS, questions: Q, gens: GENS.concat(C.proofGens(PROOFS, 'proofs')), proofs: PROOFS,
   explore: { label: 'Sequence solver', html: EXPLORE, init() {
     const go = () => {
       const j = +$('#sJ').value, k = +$('#sK').value, aj = +$('#sAJ').value, ak = +$('#sAK').value, n = k - j, f = v => +v.toPrecision(10);

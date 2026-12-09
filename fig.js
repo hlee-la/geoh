@@ -119,5 +119,28 @@ function seg(points) {
   return s + '</svg>';
 }
 
-window.GEOFIG = { transversal, grid, tri, rays, seg, txt };
+
+/* Named points joined by segments: pts {A:[x,y],...}, segs ['AB','BC',...]; o.ticks {AB:1}; o.right ['D', 'A', 'C'] (corner at the middle letter). */
+function shape(pts, segs, o = {}) {
+  const g = Object.values(pts).reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]).map(v => v / Object.keys(pts).length);
+  let s = `<svg viewBox="0 0 ${o.w || 320} ${o.h || 220}" class="qsvg" role="img" aria-label="${o.aria || 'Figure with points ' + Object.keys(pts).join(', ')}"><g stroke="currentColor" stroke-width="2.2" fill="none">`;
+  segs.forEach(sg => { const a = pts[sg[0]], b = pts[sg[1]]; s += `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}"/>`; });
+  s += '</g>';
+  Object.entries(o.ticks || {}).forEach(([sg, k]) => {
+    const a = pts[sg[0]], b = pts[sg[1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = -(b[1] - a[1]) / L, uy = (b[0] - a[0]) / L, dx = (b[0] - a[0]) / L, dy = (b[1] - a[1]) / L;
+    for (let i = 0; i < k; i++) { const sh = (i - (k - 1) / 2) * 5; s += `<path d="M${r1(mx + dx * sh - ux * 6)} ${r1(my + dy * sh - uy * 6)}l${r1(ux * 12)} ${r1(uy * 12)}" stroke="currentColor" stroke-width="2"/>`; }
+  });
+  (o.right || []).forEach(([p1, c, p2]) => {
+    const P = pts[c], a = pts[p1], b = pts[p2], u = [a[0] - P[0], a[1] - P[1]], w = [b[0] - P[0], b[1] - P[1]], mu = Math.hypot(...u), mw = Math.hypot(...w), k = 11;
+    s += `<path d="M${r1(P[0] + u[0] / mu * k)} ${r1(P[1] + u[1] / mu * k)}l${r1(w[0] / mw * k)} ${r1(w[1] / mw * k)}l${r1(-u[0] / mu * k)} ${r1(-u[1] / mu * k)}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+  });
+  Object.entries(pts).forEach(([n, p]) => {
+    const off = (o.lab && o.lab[n]) || (() => { const dx = p[0] - g[0], dy = p[1] - g[1], m = Math.hypot(dx, dy) || 1; return [dx / m * 15, dy / m * 15]; })();
+    s += txt(p[0] + off[0], p[1] + off[1] + 5, n, { it: 1 });
+  });
+  Object.entries(o.text || {}).forEach(([t, p]) => { s += txt(p[0], p[1], t, { size: 13, fill: 'var(--acc-ink)' }); });
+  return s + '</svg>';
+}
+
+window.GEOFIG = { transversal, grid, tri, rays, seg, shape, txt };
 })();

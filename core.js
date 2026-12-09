@@ -3,7 +3,7 @@
   'use strict';
 
   const GRADES = [[90, 'A'], [80, 'B'], [70, 'C'], [60, 'D'], [0, 'F']];
-  const TABS = ['learn', 'explore', 'cards', 'practice', 'test'];
+  const TABS = ['learn', 'explore', 'cards', 'practice', 'write', 'test'];
 
   /* Fisher-Yates on a copy. rng is injectable so tests are deterministic. */
   function shuffle(arr, rng = Math.random) {
@@ -292,7 +292,114 @@
     return errs;
   }
 
-  const api = { TABS, shuffle, semOf, unitsIn, buildQs, pickExam, gradeOf, scoreExam, nextPractice, notePracticed, distinct4, genEntries, genQ, genAll, deckGot, deckAgain, mastery, parseRoute, daysUntil, makeStore, validateUnit, validateCourse };
+
+  /* ---------- proofs ----------
+     A proof is {id, title, given, prove, fig?, steps: [[statement, reason], ...]}.
+     Reasons in the same group can stand in for each other (teachers accept either), so distractors and
+     planted errors always come from a DIFFERENT group. Any reason not listed is its own group. */
+  const REASON_GROUPS = [
+    ['Substitution Property', 'Transitive Property', 'Transitive Property of Congruence', 'Symmetric Property', 'Addition Property of Equality', 'Subtraction Property of Equality', 'Division Property of Equality', 'Multiplication Property of Equality', 'Algebra (combine like terms and solve)', 'Commutative Property of Addition', 'Definition of congruent segments', 'Definition of congruent angles'],
+    ['Linear Pair Postulate', 'Definition of supplementary angles', 'Definition of a linear pair', 'Congruent Supplements Theorem'],
+    ['Angle Addition Postulate', 'Definition of a straight angle'],
+    ['Definition of perpendicular lines', 'Definition of a right triangle', 'Definition of right angles']
+  ];
+  const REASONS = [
+    'Given', 'Reflexive Property of Congruence', 'Segment Addition Postulate', 'Definition of midpoint', 'Definition of angle bisector',
+    'Vertical Angles Theorem', 'Corresponding Angles Postulate', 'Converse of the Corresponding Angles Postulate',
+    'Alternate Interior Angles Theorem', 'Converse of the Alternate Interior Angles Theorem', 'Alternate Exterior Angles Theorem',
+    'Same-Side Interior Angles Theorem', 'Converse of the Same-Side Interior Angles Theorem', 'Triangle Angle Sum Theorem', 'Exterior Angle Theorem',
+    'Base Angles Theorem', 'Converse of the Base Angles Theorem', 'Definition of isosceles triangle',
+    'SSS', 'SAS', 'ASA', 'AAS', 'HL', 'CPCTC'
+  ].concat(...REASON_GROUPS);
+  /* the most tempting wrong reason for each reason (the theorem/converse mix-up and the shortcut mix-ups) */
+  const CONFUSE = {
+    'Corresponding Angles Postulate': 'Converse of the Corresponding Angles Postulate', 'Converse of the Corresponding Angles Postulate': 'Corresponding Angles Postulate',
+    'Alternate Interior Angles Theorem': 'Converse of the Alternate Interior Angles Theorem', 'Converse of the Alternate Interior Angles Theorem': 'Alternate Interior Angles Theorem',
+    'Same-Side Interior Angles Theorem': 'Converse of the Same-Side Interior Angles Theorem', 'Converse of the Same-Side Interior Angles Theorem': 'Same-Side Interior Angles Theorem',
+    'Base Angles Theorem': 'Converse of the Base Angles Theorem', 'Converse of the Base Angles Theorem': 'Base Angles Theorem',
+    'SSS': 'SAS', 'SAS': 'ASA', 'ASA': 'AAS', 'AAS': 'ASA', 'HL': 'SAS', 'CPCTC': 'Reflexive Property of Congruence',
+    'Definition of midpoint': 'Segment Addition Postulate', 'Segment Addition Postulate': 'Definition of midpoint',
+    'Definition of angle bisector': 'Angle Addition Postulate', 'Angle Addition Postulate': 'Definition of angle bisector',
+    'Vertical Angles Theorem': 'Alternate Interior Angles Theorem', 'Reflexive Property of Congruence': 'Vertical Angles Theorem',
+    'Linear Pair Postulate': 'Vertical Angles Theorem', 'Definition of a linear pair': 'Vertical Angles Theorem', 'Congruent Supplements Theorem': 'Vertical Angles Theorem'
+  };
+  const groupOf = r => { const i = REASON_GROUPS.findIndex(g => g.includes(r)); return i < 0 ? 'r:' + r : 'g' + i; };
+  const sameGroup = (a, b) => groupOf(a) === groupOf(b);
+  function wrongReasons(right, n, rng, avoid = []) {
+    const out = [];
+    const first = CONFUSE[right];
+    if (first && !sameGroup(first, right)) out.push(first);
+    for (const r of shuffle(REASONS, rng)) {
+      if (out.length >= n) break;
+      if (!sameGroup(r, right) && !out.includes(r) && !avoid.includes(r) && r !== 'Given') out.push(r);
+    }
+    return out.slice(0, n);
+  }
+  const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* proof table HTML; `show` = how many steps to show, `blank` = step index whose reason is "?", `swap` = {i, reason} */
+  function proofHTML(p, o = {}) {
+    const n = o.show === undefined ? p.steps.length : o.show;
+    const rows = p.steps.slice(0, n).map(([st, rs], i) => `<tr><td>${i + 1}</td><td>${escH(st)}</td><td>${i === o.blank ? '<b>?</b>' : escH(o.swap && o.swap.i === i ? o.swap.reason : rs)}</td></tr>`).join('');
+    const more = n < p.steps.length ? `<tr class="next"><td>${n + 1}</td><td><b>?</b></td><td><b>?</b></td></tr>` : '';
+    return `<div class="proofbox"><p><b>Given:</b> ${escH(p.given)}<br><b>Prove:</b> ${escH(p.prove)}</p>${p.fig || ''}<table class="proof"><thead><tr><th>#</th><th>Statement</th><th>Reason</th></tr></thead><tbody>${rows}${more}</tbody></table></div>`;
+  }
+  /* three kinds of multiple-choice question per proof bank: what's the next step, what's the missing reason, what's wrong */
+  function proofGens(proofs, topic) {
+    const pick = (a, rng) => a[Math.floor(rng() * a.length)];
+    return [
+      [topic, rng => {
+        const p = pick(proofs, rng), k = 1 + Math.floor(rng() * (p.steps.length - 1)), [st, rs] = p.steps[k];
+        const bad = wrongReasons(rs, 3, rng);
+        const opts = [`${st}: ${rs}`, `${st}: ${bad[0]}`, `${st}: ${bad[1]}`];
+        const last = p.steps[p.steps.length - 1];
+        opts.push(k < p.steps.length - 1 && last[0] !== st ? `${last[0]}: ${last[1]}` : `${st}: ${bad[2]}`);
+        return [`${p.title}: what is the next step (statement and reason)?`, opts,
+          `Step ${k + 1} is "${st}" because of the ${rs}.${k < p.steps.length - 1 ? ' Jumping straight to the Prove statement skips steps it depends on.' : ''}`, proofHTML(p, { show: k })];
+      }],
+      [topic, rng => {
+        const p = pick(proofs, rng), cand = p.steps.map((s, i) => i).filter(i => p.steps[i][1] !== 'Given'), k = pick(cand, rng), [st, rs] = p.steps[k];
+        return [`${p.title}: which reason belongs in step ${k + 1}?`, [rs, ...wrongReasons(rs, 3, rng)], `"${st}" is justified by the ${rs}.`, proofHTML(p, { blank: k })];
+      }],
+      [topic, rng => {
+        const p = pick(proofs, rng), cand = p.steps.map((s, i) => i).filter(i => p.steps[i][1] !== 'Given'), k = pick(cand, rng), [st, rs] = p.steps[k];
+        const wrong = wrongReasons(rs, 1, rng)[0];
+        const others = shuffle(cand.filter(i => i !== k), rng).slice(0, 2);
+        const opts = [`Step ${k + 1}: the reason should not be "${wrong}"`, ...others.map(i => `Step ${i + 1}: the reason should not be "${p.steps[i][1]}"`), 'There is no error; the proof is correct', 'Step 1: those facts are not given', 'The last statement does not match the Prove statement'].slice(0, 4);
+        return [`${p.title}: one reason in this proof is wrong. Where is the error?`, opts,
+          `Step ${k + 1} says "${st}". The correct reason is the ${rs}, not the ${wrong}.`, proofHTML(p, { swap: { i: k, reason: wrong } })];
+      }]
+    ];
+  }
+
+  /* ---------- free-response checking ---------- */
+  const FRAC = { '½': '1/2', '⅓': '1/3', '⅔': '2/3', '¼': '1/4', '¾': '3/4', '⅕': '1/5', '⅙': '1/6', '⅛': '1/8' };
+  const norm = s => String(s).replace(/[½⅓⅔¼¾⅕⅙⅛]/g, c => FRAC[c]).replace(/[−–]/g, '-').replace(/,(?=\d{3}\b)/g, '');
+  /* numbers in a string, with a/b fractions, ±k expanded to k and -k */
+  function numsIn(s) {
+    const t = norm(s), out = [];
+    const re = /(±)?(-)?\s*(\d+(?:\.\d+)?|\.\d+)(?:\s*\/\s*(\d+(?:\.\d+)?))?/g;
+    let m;
+    while ((m = re.exec(t))) {
+      let v = parseFloat(m[3]) / (m[4] ? parseFloat(m[4]) : 1);
+      if (m[2]) v = -v;
+      if (m[1]) out.push(v, -v); else out.push(v);
+    }
+    return out;
+  }
+  /* Is this correct answer something a student can type (numbers, points, a few labels)? */
+  function typeable(ans) {
+    const t = norm(ans).replace(/\b(only|or|and|cm|km|units?|x|y|r|a|b|d)\b/g, '').replace(/[\d\s.,()°=±\/<>≤+-]/g, '');
+    return t === '' && /\d/.test(ans) && String(ans).length <= 32 && !(/\bx\b/.test(ans) && /\by\b/.test(ans));
+  }
+  function checkAnswer(user, ans) {
+    const u = numsIn(user), a = numsIn(ans);
+    if (!a.length || u.length !== a.length) return false;
+    const ordered = /[(<]/.test(ans);
+    const U = ordered ? u : [...u].sort((p, q) => p - q), A = ordered ? a : [...a].sort((p, q) => p - q);
+    return A.every((v, i) => Math.abs(v - U[i]) <= Math.max(0.011, Math.abs(v) * 1e-4));
+  }
+
+  const api = { TABS, REASONS, REASON_GROUPS, sameGroup, proofHTML, proofGens, typeable, checkAnswer, numsIn, shuffle, semOf, unitsIn, buildQs, pickExam, gradeOf, scoreExam, nextPractice, notePracticed, distinct4, genEntries, genQ, genAll, deckGot, deckAgain, mastery, parseRoute, daysUntil, makeStore, validateUnit, validateCourse };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.GEOH_CORE = api;
 })(typeof window !== 'undefined' ? window : globalThis);
