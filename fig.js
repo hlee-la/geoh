@@ -23,7 +23,7 @@ function transversal(o = {}) {
     const n = k * 4 + j + 1;
     if (hide.has(n)) continue;
     const lab = L[n] !== undefined ? L[n] : String(n);
-    s += txt(X[k] + off[j][0] + (lab.length > 2 && off[j][0] < 0 ? -lab.length * 3 : lab.length > 2 ? lab.length * 3 : 0), Y[k] + off[j][1], lab, { size: lab.length > 2 ? 13 : 15, fill: 'var(--acc-ink)' });
+    s += txt(X[k] + off[j][0] + (lab.length > 1 && off[j][0] < 0 ? -lab.length * 3.4 : lab.length > 1 ? lab.length * 3.4 : 0), Y[k] + off[j][1], lab, { size: lab.length > 2 ? 13 : 15, fill: 'var(--acc-ink)' });
   }
   return s + '</svg>';
 }

@@ -203,6 +203,7 @@ const EXPLORE = `<h2>Transformation lab</h2>
 <div id="xMsg" aria-live="polite" style="margin-top:12px"></div></div></div>`;
 
 GEOH.units.push({
+  icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 50L22 22L30 50Z"/><path d="M36 30L56 22L50 44Z" stroke-dasharray="4 4"/><path d="M24 14C34 6 46 8 52 16"/><path d="M52 8v8h-8"/></g></svg>',
   id: 'transform', num: '3', group: 'Unit 3', color: '#7c3aed', title: 'Transformations', date: '2026-10-30',
   summary: 'Coordinate rules for translations, rotations and reflections; naming a transformation from a picture; compositions; congruence with rigid motions.',
   goals: ['Write and apply the rule for any translation, rotation about the origin or reflection', 'Name the transformation that maps a figure onto its image', 'Find the single transformation that replaces two reflections', 'Split a single rule into two steps, and combine two steps into one rule', 'Use two rigid motions to show two triangles are congruent'],

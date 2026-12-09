@@ -194,6 +194,7 @@ const EXPLORE = `<h2>Transversal lab</h2>
 <div class="panel soft"><label for="tPair" style="font-weight:700">Angle pair</label><select id="tPair"></select><div id="tMsg" aria-live="polite" style="margin-top:12px"></div></div></div>`;
 
 GEOH.units.push({
+  icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 22H58M6 44H58M22 58L44 6"/><path d="M50 18l4 4-4 4M50 40l4 4-4 4"/></g></svg>',
   id: 'parallel', num: '2', group: 'Unit 2', color: '#b45309', title: 'Angle relationships & parallel lines', date: '2026-10-02',
   summary: 'Linear pairs, vertical, complementary and supplementary angles; transversal angle pairs; parallel-line proofs; slopes of parallel and perpendicular lines.',
   goals: ['Use linear pairs, vertical angles, complements and supplements to find missing angles', 'Name corresponding, alternate interior, alternate exterior and same-side interior angles', 'Solve for x when parallel lines create congruent or supplementary angles', 'Choose the theorem or its converse as the reason in a proof', 'Write equations of parallel and perpendicular lines'],

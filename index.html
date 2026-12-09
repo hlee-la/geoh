@@ -6,8 +6,6 @@
 <title>GeoH · Honors Geometry</title>
 <meta name="description" content="GeoH: an Honors Geometry study app with lessons, interactive labs, flashcards, practice, unit tests and semester final practice.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317191d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EGH%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, encouraging study coach for a 9th/10th-grade Honors Geometry student; clear, never babyish
    IDEA: a well-kept math binder: charcoal cover, white pages, a colored tab for each unit
@@ -139,7 +137,26 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:600px){.ucard{padding:14px}.num{width:48px;height:48px;font-size:18px}.trow{grid-template-columns:minmax(5em,8em) minmax(0,1fr) 3.2em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 noscript p{padding:20px}
+/* settings */
+header.top .wrap{position:relative}
+.setbtn{position:absolute;right:0;top:0;background:#ffffff14;border:1px solid #ffffff33;color:#fff;min-height:40px;padding:6px 14px;border-radius:999px;font-size:15px}
+.setbtn:hover:not(:disabled){border-color:#fff;background:#ffffff26}
+@media(max-width:600px){.setbtn span{display:none}.setbtn{padding:6px 10px}}
+html[data-skin=b] .setbtn{background:#fffdf8;border-color:#1f2937;color:#1f2937}
+dialog#settings{border:0;border-radius:16px;padding:22px 24px;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px #0008}
+dialog#settings::backdrop{background:#0b1f3a66}
+dialog#settings fieldset{border:0;padding:0;margin:6px 0 10px;display:grid;gap:10px}dialog#settings legend{font-weight:700;margin-bottom:8px}
+.skinopt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.skinopt:has(input:checked){border-color:var(--acc);background:var(--acc-tint)}
+.skinopt input{width:20px;height:20px;accent-color:var(--acc)}.skinopt b{display:block}
+.sw{flex:none;width:54px;height:40px;border-radius:8px;border:1px solid #0002}
+.sw-o{background:linear-gradient(#17191d 0 40%,#fff 40%)}
+.sw-a{background:linear-gradient(#ffffff22 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#ffffff22 1px,transparent 1px) 0 0/8px 8px,linear-gradient(#0b2545 0 45%,#f3f6fb 45%)}
+.sw-b{background:linear-gradient(#2563eb22 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,#2563eb22 1px,transparent 1px) 0 0/7px 7px,#fbf8f1;box-shadow:inset 0 -12px 0 -6px #fde047}
+
 </style>
+<link rel="stylesheet" href="skins.css">
+<script>try{var k=JSON.parse(localStorage.getItem("geoh_skin")||"\"\"");if(k)document.documentElement.dataset.skin=k}catch(e){}</script>
 <script src="core.js"></script>
 <script src="fig.js"></script>
 <script src="course.js"></script>
@@ -147,11 +164,13 @@ noscript p{padding:20px}
 <body>
 <header class="top band"><div class="wrap">
   <h1><a class="brand" href="#home">GeoH</a></h1>
+  <button class="setbtn" id="setBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.7a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span>Settings</span></button>
   <p>Honors Geometry, one unit at a time: learn it, try it in the lab, drill it, then prove it on a unit test and the semester final.</p>
 </div></header>
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
 <main id="app" class="band"><noscript><p>GeoH needs JavaScript turned on.</p></noscript></main>
 <footer class="band"><div class="wrap">Progress is saved on this device and browser only. Content follows the class unit review guides for Honors Geometry; when the teacher's notes disagree, go with the teacher.</div></footer>
+<dialog id="settings" aria-label="Settings"></dialog>
 <script src="app.js"></script>
 </body>
 </html>

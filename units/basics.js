@@ -222,6 +222,7 @@ const EXPLORE = `<h2>Sequence solver</h2>
 </div><div class="panel soft" id="sOut" aria-live="polite"></div></div>`;
 
 GEOH.units.push({
+  icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 46L58 18"/><path d="M50 14l8 4-4 8"/></g><g fill="currentColor"><circle cx="18" cy="39.5" r="4.5"/><circle cx="36" cy="30" r="4.5"/></g></svg>',
   id: 'basics', num: '1', group: 'Unit 1', color: '#1d4ed8', title: 'Tools of geometry, logic & sequences', date: '2026-09-04',
   summary: 'Naming points, lines, planes, rays and angles; converses and counterexamples; arithmetic and geometric sequences; midpoints, bisectors and algebraic proofs.',
   goals: ['Name lines, rays, segments and angles correctly, and spot collinear and coplanar points', 'Write a converse, judge true or false, and give a real counterexample', 'Find d or r from any two terms (no guess and check) and write an explicit formula', 'Use segment addition, midpoints and angle bisectors, and check quadratic answers', 'Write two-column proofs with the properties of equality and definitions'],

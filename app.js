@@ -29,7 +29,7 @@ function home() {
     return `<section class="sem" aria-labelledby="h-${s.id}"><div class="semhead"><h2 id="h-${s.id}">${esc(s.name)}</h2>
     <p class="muted">Final exam <b>${fmt(s.final)}</b>${d > 1 ? ` · ${d} days away` : d === 1 ? ' · tomorrow' : d === 0 ? ' · today' : ' · done'} · units through ${fmt(s.cutoff)} count toward it</p></div>
     ${us.length ? `<div class="units">${us.map(u => { const m = unitMastery(u), b = best(u.id); return `<a class="ucard" href="#u-${u.id}-learn" style="--acc:${u.color}">
-      <span class="num">${esc(u.num)}</span><span class="ubody"><span class="muted">${esc(u.group || 'Unit ' + u.num)}${u.testDate ? ' · test ' + fmt(u.testDate) : ''}</span><h3>${esc(u.title)}</h3><span class="sum">${esc(u.summary)}</span>
+      ${u.icon ? `<span class="uicon">${u.icon}</span>` : ''}<span class="num">${esc(u.num)}</span><span class="ubody"><span class="muted">${esc(u.group || 'Unit ' + u.num)}${u.testDate ? ' · test ' + fmt(u.testDate) : ''}</span><h3>${esc(u.title)}</h3><span class="sum">${esc(u.summary)}</span>
       <span class="ustat">${bar(m, m !== null && m < 70)}<span>${m === null ? 'Not practiced yet' : 'Practice ' + m + '%'}${b === null ? '' : ' · best test ' + b + '%'}</span></span></span></a>`; }).join('')}</div>
     <div class="finalrow"><a class="btn pri" href="#final-${s.id}">Practice the ${esc(s.short.toLowerCase())} final</a><span class="muted">${qn} questions${gn ? ` + ${gn} question makers` : ''} from ${plural(us.length, 'unit')}${bf === null ? '' : ' · best ' + bf + '%'}</span></div>`
     : `<p class="empty">No units yet. Units dated ${fmt(s.start)} to ${fmt(s.cutoff)} will appear here.</p>`}</section>`;
@@ -268,6 +268,19 @@ function submitEx(timedOut) {
   $('#again').onclick = () => startEx(box, cfg);
   scrollTo(0, 0);
 }
+
+
+/* ---------- SETTINGS: theme ---------- */
+const SKINS = [['', 'Original', 'Charcoal and white, the classic look'], ['a', 'Blueprint', 'Navy drafting grid, crisp and technical'], ['b', 'Graph paper', 'Cream notebook paper with highlighter']];
+function applySkin(k) { if (k) document.documentElement.dataset.skin = k; else delete document.documentElement.dataset.skin; }
+function openSettings() {
+  const dlg = $('#settings'), cur = store.get('skin', '') || '';
+  dlg.innerHTML = `<form method="dialog"><h2>Settings</h2><fieldset><legend>Theme</legend>${SKINS.map(([k, n, d]) => `<label class="skinopt"><input type="radio" name="skin" value="${k}" ${k === cur ? 'checked' : ''}><span class="sw sw-${k || 'o'}" aria-hidden="true"></span><span><b>${n}</b><span class="muted">${d}</span></span></label>`).join('')}</fieldset><p class="muted">Saved on this device. Progress and scores are not affected.</p><div class="stepper"><button class="pri" value="done">Done</button></div></form>`;
+  dlg.querySelectorAll('input[name=skin]').forEach(r => r.addEventListener('change', () => { store.set('skin', r.value); applySkin(r.value); }));
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+}
+applySkin(store.get('skin', '') || '');
+$('#setBtn').addEventListener('click', openSettings);
 
 /* ---------- ROUTING ---------- */
 function route() {

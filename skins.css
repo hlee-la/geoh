@@ -1,0 +1,70 @@
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:800;src:url(fonts/fraunces-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:500;src:url(fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700;src:url(fonts/lexend-latin-700-normal.woff2) format("woff2")}
+.uicon{display:none}
+
+/* Themes, picked in Settings: none = Original, a = Blueprint, b = Graph paper.
+   Fonts are self-hosted in fonts/ so the site does not depend on Google Fonts. */
+
+/* ===== A: BLUEPRINT — drafting-table navy, grid lines, crisp technical type ===== */
+html[data-skin=a]{color-scheme:light;--bg:#f3f6fb;--card:#fff;--soft:#e9eff8;--line:#d3ddec;--ink:#0b1f3a;--muted:#55657e;--chrome:#0b2545}
+html[data-skin=a] body{font-family:Inter,system-ui,sans-serif;font-size:16.5px}
+html[data-skin=a] h1,html[data-skin=a] h2,html[data-skin=a] h3,html[data-skin=a] .num,html[data-skin=a] .big,html[data-skin=a] .timer{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
+html[data-skin=a] header.top,html[data-skin=a] nav.tabs{background-color:#0b2545;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:28px 28px}
+html[data-skin=a] header.top{padding-top:34px;padding-bottom:30px;position:relative;overflow:hidden}
+html[data-skin=a] header.top::after{content:"";position:absolute;right:-40px;top:-30px;width:300px;height:220px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220'%3E%3Cg fill='none' stroke='%237dd3fc' stroke-width='2' opacity='.55'%3E%3Cpath d='M40 200L150 20L260 200Z'/%3E%3Ccircle cx='150' cy='140' r='60' stroke-dasharray='6 6'/%3E%3Cpath d='M10 120H290M150 0V220' stroke-dasharray='2 8'/%3E%3C/g%3E%3C/svg%3E") no-repeat;pointer-events:none}
+html[data-skin=a] header.top h1{font-size:52px}html[data-skin=a] header.top h1 a::after{content:"";display:block;width:64px;height:4px;background:#38bdf8;margin-top:6px;border-radius:2px}
+html[data-skin=a] nav.tabs{border-top:1px solid #ffffff22}
+html[data-skin=a] nav.tabs a.on{border-color:#38bdf8}
+html[data-skin=a] .ucard{border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 0 #0b25450d,0 8px 24px -14px #0b254540;position:relative;overflow:hidden;padding-top:22px}
+html[data-skin=a] .ucard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--acc)}
+html[data-skin=a] .uicon{display:block;position:absolute;right:12px;bottom:10px;width:78px;height:78px;color:var(--acc);opacity:.16}
+html[data-skin=a] .num{border-radius:10px;background:transparent;color:var(--acc);border:2px solid var(--acc)}
+html[data-skin=a] .panel{border-radius:12px;box-shadow:0 8px 24px -18px #0b254540}
+html[data-skin=a] .opt{border-radius:10px}html[data-skin=a] .pri{box-shadow:0 6px 14px -8px var(--acc)}
+html[data-skin=a] .resume{background:#fff;border:1px dashed #9fb3cf}
+
+/* ===== B: GRAPH-PAPER NOTEBOOK — cream paper, ink, highlighter, friendly serif ===== */
+html[data-skin=b]{color-scheme:light;--bg:#fbf8f1;--card:#fffdf8;--soft:#f3eee2;--line:#e5dcc8;--ink:#1f2937;--muted:#6b6455;--chrome:#fbf8f1}
+html[data-skin=b] body{font-family:"Source Sans 3",system-ui,sans-serif;background-color:#fbf8f1;background-image:linear-gradient(#2563eb12 1px,transparent 1px),linear-gradient(90deg,#2563eb12 1px,transparent 1px);background-size:24px 24px}
+html[data-skin=b] h1,html[data-skin=b] h2,html[data-skin=b] h3,html[data-skin=b] .num,html[data-skin=b] .big,html[data-skin=b] .timer{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.01em}
+html[data-skin=b] h3{font-weight:600}
+html[data-skin=b] header.top{background:transparent;color:var(--ink);border-bottom:2px solid #1f2937;padding-top:30px}
+html[data-skin=b] header.top .brand{color:var(--ink);background:linear-gradient(transparent 58%,#fde047 58%,#fde047 90%,transparent 90%);padding:0 4px}
+html[data-skin=b] header.top h1{font-size:54px}html[data-skin=b] header.top p{color:var(--muted);font-size:18px}
+html[data-skin=b] nav.tabs{background:#fbf8f1ee;backdrop-filter:blur(6px);box-shadow:0 1px 0 var(--line)}
+html[data-skin=b] nav.tabs a{color:#4b5563}html[data-skin=b] nav.tabs a:hover{color:#111827}
+html[data-skin=b] nav.tabs a.on{color:#111827;border-bottom:none;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--acc) 35%,#fde047) 60%,color-mix(in srgb,var(--acc) 35%,#fde047) 88%,transparent 88%)}
+html[data-skin=b] .ucard{border-radius:6px;background:#fffdf8;border:1px solid var(--line);border-left:8px solid var(--acc);box-shadow:3px 4px 0 #1f293714;position:relative;overflow:hidden}
+html[data-skin=b] .ucard:hover{transform:rotate(-.4deg) translateY(-2px)}
+html[data-skin=b] .uicon{display:block;position:absolute;right:10px;top:10px;width:46px;height:46px;color:var(--acc);opacity:.85}
+html[data-skin=b] .num{background:transparent;color:var(--acc);font-size:34px;width:auto;height:auto;padding:0 4px}
+html[data-skin=b] .ucard h3{padding-right:44px}
+html[data-skin=b] .panel{border-radius:6px;background:#fffdf8;box-shadow:3px 4px 0 #1f293712}
+html[data-skin=b] .soft{background:#f6f0e1}
+html[data-skin=b] .opt{border-radius:6px;background:#fffdf8}
+html[data-skin=b] .pri{border-radius:999px;box-shadow:2px 3px 0 #1f293733}
+html[data-skin=b] .chip[aria-pressed=true]{box-shadow:2px 2px 0 #1f293733}
+html[data-skin=b] .resume{background:#fef9c3;border:1px solid #eab308;border-radius:6px;transform:rotate(-.5deg)}
+html[data-skin=b] footer{background:transparent}
+
+/* layering + mobile refinements */
+html[data-skin] header.top .wrap{position:relative;z-index:1}
+html[data-skin=a] .uicon{top:14px;right:14px;bottom:auto;width:54px;height:54px;opacity:.22}
+html[data-skin=a] .ucard h3{padding-right:46px}
+html[data-skin=b] nav.tabs a.on{background:linear-gradient(transparent 60%,#fde047 60%,#fde047 88%,transparent 88%)}
+@media(max-width:600px){
+  html[data-skin=a] header.top::after{width:170px;height:125px;right:-30px;top:-10px;background-size:contain;opacity:.6}
+}

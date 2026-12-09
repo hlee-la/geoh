@@ -201,6 +201,7 @@ const EXPLORE = `<h2>Triangle builder</h2>
 <div class="panel soft sliders"><label for="ba">Side a <span id="bav"></span></label><input id="ba" type="range" min="1" max="20" value="9"><label for="bb">Side b <span id="bbv"></span></label><input id="bb" type="range" min="1" max="20" value="12"><label for="bc">Side c <span id="bcv"></span></label><input id="bc" type="range" min="1" max="20" value="15"><div id="bMsg" aria-live="polite" style="margin-top:12px"></div></div></div>`;
 
 GEOH.units.push({
+  icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 8L56 54H8Z"/><path d="M17 30l6 3M41 33l6-3"/><path d="M14 46a8 8 0 0 1 6 8M50 46a8 8 0 0 0-6 8"/></g></svg>',
   id: 'triangles', num: '4', group: 'Unit 4', color: '#be123c', title: 'Triangles & congruence', date: '2026-11-20',
   summary: 'Triangle angle sum and exterior angles, isosceles and equilateral triangles, the triangle inequality, SSS/SAS/ASA/AAS/HL and CPCTC proofs.',
   goals: ['Find missing angles with the angle sum and the Exterior Angle Theorem, and check quadratic answers', 'Use the Base Angles Theorem and its converse in isosceles and equilateral triangles', 'Decide if three lengths make a triangle and find the range of a third side', 'Choose SSS, SAS, ASA, AAS or HL, and spot the reflexive side or vertical angles', 'Finish a proof with CPCTC and the right definition or converse'],
