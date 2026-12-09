@@ -109,6 +109,39 @@ const Q = [
 ['congruence', 'Which property is NOT kept by every rigid motion?', ['Orientation (the order of the vertices)', 'Side lengths', 'Angle measures', 'Area'], 'Reflections reverse orientation; all rigid motions keep lengths, angles and area.'],
 ['congruence', 'To map △ABC onto a congruent △DEF that is flipped and moved, what is a good plan?', ['Reflect first to fix the orientation, then translate into place', 'Translate twice in different directions', 'Dilate by a factor of 1, then rotate 360°', 'Rotate 360° and then translate'], 'A flip needs a reflection; then a slide (or turn) moves it into position.'],
 ['congruence', '△ABC ≅ △FED. Which vertex does B map to?', ['E', 'D', 'F', 'C'], 'Match the letters in order: A → F, B → E, C → D.'],
+/* ---- added set ---- */
+['rules', 'Which rule reflects a point across the x-axis?', ['(x, y) → (x, −y)', '(x, y) → (−x, y)', '(x, y) → (y, x)', '(x, y) → (−x, −y)'], 'Across the x-axis, up and down swap, so y changes sign.'],
+['rules', 'Which rule reflects a point across the line y = −x?', ['(x, y) → (−y, −x)', '(x, y) → (y, x)', '(x, y) → (−y, x)', '(x, y) → (y, −x)'], 'Swap the coordinates and change both signs. Check: (1, 0) lands on (0, −1), which is on the other side of y = −x.'],
+['rules', 'Which rule reflects a point across the horizontal line y = 3?', ['(x, y) → (x, 6 − y)', '(x, y) → (x, 3 − y)', '(x, y) → (6 − x, y)', '(x, y) → (x, y − 6)'], 'Across y = k: (x, 2k − y). Check: (0, 3) stays put and (0, 0) goes to (0, 6).'],
+['rules', 'The rule (x, y) → (y, −x) is a rotation of', ['90° clockwise about the origin', '90° counterclockwise about the origin', '180° about the origin', '270° clockwise about the origin'], 'Test (0, 1) → (1, 0): a quarter turn clockwise. (Same as 270° counterclockwise.)'],
+['rules', 'A rotation of 360° about the origin maps (x, y) to', ['(x, y)', '(−x, −y)', '(y, x)', '(−y, x)'], 'A full turn brings every point back to where it started.'],
+['rules', 'Which rule translates a figure 5 units left and 2 units down?', ['(x, y) → (x − 5, y − 2)', '(x, y) → (x + 5, y − 2)', '(x, y) → (x − 2, y − 5)', '(x, y) → (x − 5, y + 2)'], 'Left subtracts from x; down subtracts from y.'],
+['apply', 'Rotate (−3, −7) 180° about the origin.', ['(3, 7)', '(−3, 7)', '(7, 3)', '(3, −7)'], '(−x, −y) = (3, 7).'],
+['apply', 'Rotate (6, 1) 90° clockwise about the origin.', ['(1, −6)', '(−1, 6)', '(−6, −1)', '(6, −1)'], '(y, −x) = (1, −6).'],
+['apply', 'Reflect (5, −2) across the y-axis.', ['(−5, −2)', '(5, 2)', '(−2, 5)', '(−5, 2)'], 'Only x changes sign.'],
+['apply', 'Reflect (−4, 9) across the line y = x.', ['(9, −4)', '(4, −9)', '(−9, 4)', '(−4, −9)'], 'Swap the coordinates.'],
+['apply', 'Reflect (1, 5) across the vertical line x = −2.', ['(−5, 5)', '(−3, 5)', '(1, −9)', '(5, 5)'], '(2k − x, y) = (−4 − 1, 5) = (−5, 5). (1 is 3 units right of x = −2, so its image is 3 units left: −5.)'],
+['apply', 'A′ = (2, −3) is the image of A after (x, y) → (x + 4, y − 6). What was A?', ['(−2, 3)', '(6, −9)', '(−2, −9)', '(6, 3)'], 'Undo the translation: (2 − 4, −3 + 6) = (−2, 3).'],
+['apply', 'Translate (−1, 4) by (x, y) → (x + 6, y − 9), then reflect across the x-axis. Where does it end up?', ['(5, 5)', '(5, −5)', '(−5, 5)', '(7, 13)'], 'Translate: (5, −5). Reflect across the x-axis: (5, 5).'],
+['identify', 'A(1, 4) → A′(−1, −4) and B(3, 2) → B′(−3, −2). What transformation is this?', ['A rotation 180° about the origin', 'A reflection across the x-axis', 'A reflection across the y-axis', 'A reflection across the line y = −x'], 'Both coordinates change sign: (−x, −y).'],
+['identify', 'A(2, 5) → A′(−5, 2) and B(−1, 3) → B′(−3, −1). What transformation is this?', ['A rotation 90° counterclockwise about the origin', 'A rotation 90° clockwise about the origin', 'A reflection across the line y = x', 'A reflection across the y-axis'], '(−y, x) fits both: (2, 5) → (−5, 2) and (−1, 3) → (−3, −1).'],
+['identify', 'A(3, 1) → A′(3, −5) and B(0, 4) → B′(0, −2). What transformation is this?', ['A translation 6 units down', 'A reflection across the x-axis', 'A translation 6 units up', 'A reflection across y = −2'], 'Every point moved straight down 6. (A reflection across y = −2 would send B(0, 4) to (0, −8).)'],
+['identify', 'A transformation keeps the orientation (vertex order) and moves every point the same distance in the same direction. What is it?', ['A translation', 'A rotation', 'A reflection', 'A dilation'], 'That is the definition of a translation.'],
+['identify', 'A figure and its image are mirror images across a line. What is the transformation?', ['A reflection', 'A rotation', 'A translation', 'A dilation'], 'A reflection flips the figure across a line of reflection.'],
+['identify', 'Which point stays in place under a rotation of 90° about the origin?', ['(0, 0)', '(1, 1)', '(1, 0)', 'No point stays in place'], 'The center of rotation is the only fixed point.'],
+['compose', 'Reflect across y = 1, then across y = 5. What single transformation is this?', ['A translation 8 units up', 'A translation 4 units up', 'A translation 8 units down', 'A reflection across y = 3'], 'Parallel lines 4 apart → translation of 2 · 4 = 8, from y = 1 toward y = 5 (up).'],
+['compose', 'Reflect across the x-axis, then across the y-axis. What single transformation is this?', ['A rotation 180° about the origin', 'A translation', 'A reflection across y = x', 'A rotation 90° about the origin'], '(x, −y) then (−x, −y): that is the 180° rotation rule. The axes meet at 90°, so 2 · 90° = 180°.'],
+['compose', 'Two lines of reflection meet at a 35° angle. Reflecting across one and then the other is a rotation of', ['70°', '35°', '17.5°', '145°'], 'The rotation angle is twice the angle between the lines.'],
+['compose', 'Rotate 90° counterclockwise about the origin, then rotate another 90° counterclockwise. What single rule is this?', ['(x, y) → (−x, −y)', '(x, y) → (−y, x)', '(x, y) → (y, −x)', '(x, y) → (x, y)'], 'Two quarter turns make a half turn: 180°.'],
+['compose', 'Translate (x, y) → (x + 2, y), then reflect across the y-axis. What single rule is this?', ['(x, y) → (−x − 2, y)', '(x, y) → (−x + 2, y)', '(x, y) → (x − 2, y)', '(x, y) → (−x, y + 2)'], 'Step 1 gives (x + 2, y). The reflection changes the sign of the whole x: −(x + 2) = −x − 2.'],
+['compose', 'Does the order matter for "reflect across the y-axis" and "translate 3 units up"?', ['No, both orders give (−x, y + 3)', 'Yes, the results are different', 'Only if the figure is a triangle', 'Only if the figure crosses the y-axis'], 'Reflect then translate: (−x, y + 3). Translate then reflect: (−x, y + 3). The same here because the translation is parallel to the mirror line.'],
+['compose', 'Does the order matter for "reflect across the y-axis" and "translate 3 units right"?', ['Yes: one order gives (−x + 3, y) and the other gives (−x − 3, y)', 'No, both give (−x + 3, y)', 'No, both give (−x − 3, y)', 'No, translations and reflections always commute'], 'Reflect then translate: (−x + 3, y). Translate then reflect: (−(x + 3), y) = (−x − 3, y).'],
+['compose', 'The rule (x, y) → (x + 5, −y) is a', ['glide reflection', 'rotation', 'translation', 'dilation'], 'It reflects across the x-axis and slides along it.'],
+['congruence', '△ABC ≅ △PQR. Which side is congruent to BC?', ['QR', 'PQ', 'PR', 'RP'], 'Match the letters in order: B → Q and C → R.'],
+['congruence', 'Which sequence does NOT always map a figure onto a congruent figure?', ['A dilation by a factor of 2, then a translation', 'A rotation, then a reflection', 'Two reflections', 'A translation, then a rotation'], 'Any dilation with a factor other than 1 changes the size.'],
+['congruence', '△ABC maps onto △DEF with one rigid motion, and the vertex order of △DEF goes the opposite way around. Which motion could NOT be the one used?', ['A rotation', 'A reflection across the y-axis', 'A reflection across the line y = x', 'A reflection across the x-axis'], 'A rotation keeps orientation; only an odd number of reflections reverses it.'],
+['congruence', 'After a 90° rotation, a segment that was 7 units long is', ['7 units long', '14 units long', '3.5 units long', 'a different length depending on its position'], 'Rotations are rigid motions: lengths do not change.'],
+['congruence', 'Is "translate 2 right, then rotate 180° about the origin" enough to prove two triangles congruent if it maps one exactly onto the other?', ['Yes, both steps are rigid motions', 'No, a rotation changes the size', 'No, you need a reflection too', 'Only if the triangles are right triangles'], 'Any sequence of rigid motions that maps one figure onto the other proves they are congruent.'],
 ['congruence', 'A(−3, 4), B(−4, 2), C(−2, 2) map onto F(1, −4), E(−1, −5), D(−1, −3) (A→F, B→E, C→D). Which two steps work?', ['Rotate 90° clockwise about the origin, then translate 3 left', 'Reflect across the x-axis, then translate 4 right', 'Rotate 180°, then translate 2 left', 'Rotate 90° counterclockwise, then translate 2 down'], 'Rotating 90° clockwise, (y, −x), sends A(−3, 4) → (4, 3)... check the rule against all three: A → (4, 3) → translate 3 left → (1, 3)? Not F. Try it in the lab tab: the correct pair must send all three vertices exactly.']
 ];
 /* the last question's numbers are fixed up below so it is always correct */
@@ -136,17 +169,17 @@ const GENS = [
 ['identify', r => {
   const choice = r() < .25 ? trans(ri(r, -5, 5) || 3, ri(r, -5, 5) || -2) : pk(r, ROT_REF);
   const base = [[ri(r, 1, 3), ri(r, 1, 3)], [ri(r, 4, 6), ri(r, 4, 6)], [ri(r, 4, 6), ri(r, 0, 2)]];
-  if (base[1][0] === base[1][1] && base[2][0] === base[2][1]) return GENS[2][1](r);
+  if (base.some(p => p[0] === p[1])) return GENS[2][1](r);
   const out = base.map(p => apply(choice[1], p));
   const names = ROT_REF.map(x => x[0]).concat([trans(-3, -1)[0], trans(2, -4)[0]]);
   return [`Which transformation maps the solid △ABC onto the dashed △A′B′C′?`, C.distinct4(choice[0][0].toUpperCase() + choice[0].slice(1), names.map(n => n[0].toUpperCase() + n.slice(1)), r),
-    `A${pt(base[0])} → A′${pt(out[0])} and B${pt(base[1])} → B′${pt(out[1])} both fit ${rule(choice[1])}.`, g([pre(base), img(out)])];
+    `A${pt(base[0])} → A′${pt(out[0])}, B${pt(base[1])} → B′${pt(out[1])} and C${pt(base[2])} → C′${pt(out[2])} all fit ${rule(choice[1])}.`, g([pre(base), img(out)])];
 }],
 ['compose', r => {
   let h = ri(r, -6, 6), k = ri(r, -6, 6); if (h === k) k = h + ri(r, 1, 5);
   const vert = r() < .5, d = 2 * (k - h), ax = vert ? 'x' : 'y', dir = vert ? (d > 0 ? 'right' : 'left') : (d > 0 ? 'up' : 'down'), opp = { right: 'left', left: 'right', up: 'down', down: 'up' }[dir];
-  return [`Reflect across the line ${ax} = ${n2s(h)}, then across ${ax} = ${n2s(k)}. What single transformation is this?`, C.distinct4(`A translation ${Math.abs(d)} units ${dir}`, [`A translation ${Math.abs(d)} units ${opp}`, `A translation ${Math.abs(d / 2)} units ${dir}`, `A reflection across ${ax} = ${n2s((h + k) / 2)}`, `A translation ${Math.abs(h + k) * 2 || 1} units ${dir}`, `A translation ${Math.abs(d) * 2} units ${dir}`], r),
-    `Parallel mirrors make a translation of twice the gap: 2 · (${n2s(k)} − ${n2s(h)}) = ${n2s(d)}, so ${Math.abs(d)} units ${dir} (from the first line toward the second).`];
+  return [`Reflect across the line ${ax} = ${n2s(h)}, then across ${ax} = ${n2s(k)}. What single transformation is this?`, C.distinct4(`A translation ${Math.abs(d)} units ${dir}`, [`A translation ${Math.abs(d)} units ${opp}`, `A translation ${Math.abs(d / 2)} unit${Math.abs(d / 2) === 1 ? '' : 's'} ${dir}`, `A reflection across ${ax} = ${n2s((h + k) / 2)}`, `A translation ${Math.abs(h + k) * 2 || 3} units ${dir}`, `A translation ${Math.abs(d) * 2} units ${dir}`], r),
+    `Parallel mirrors make a translation of twice the gap: the lines are ${Math.abs(k - h)} apart, so the figure moves 2 · ${Math.abs(k - h)} = ${Math.abs(d)} units ${dir} (from the first line toward the second).`];
 }],
 ['compose', r => {
   const s1 = pk(r, ROT_REF), a = ri(r, -5, 5) || 2, b = ri(r, -5, 5) || -3, s2 = trans(a, b), first = r() < .5;

@@ -325,7 +325,7 @@
   };
   const groupOf = r => { const i = REASON_GROUPS.findIndex(g => g.includes(r)); return i < 0 ? 'r:' + r : 'g' + i; };
   const sameGroup = (a, b) => groupOf(a) === groupOf(b);
-  function wrongReasons(right, n, rng, avoid = []) {
+  function wrongReasons(right, n, rng, avoid = ['Exterior Angle Theorem']) {
     const out = [];
     const first = CONFUSE[right];
     if (first && !sameGroup(first, right)) out.push(first);
@@ -354,11 +354,11 @@
         const last = p.steps[p.steps.length - 1];
         opts.push(k < p.steps.length - 1 && last[0] !== st ? `${last[0]}: ${last[1]}` : `${st}: ${bad[2]}`);
         return [`${p.title}: what is the next step (statement and reason)?`, opts,
-          `Step ${k + 1} is "${st}" because of the ${rs}.${k < p.steps.length - 1 ? ' Jumping straight to the Prove statement skips steps it depends on.' : ''}`, proofHTML(p, { show: k })];
+          `Step ${k + 1} is "${st}". Reason: ${rs}.${k < p.steps.length - 1 ? ' Jumping straight to the Prove statement skips steps it depends on.' : ''}`, proofHTML(p, { show: k })];
       }],
       [topic, rng => {
         const p = pick(proofs, rng), cand = p.steps.map((s, i) => i).filter(i => p.steps[i][1] !== 'Given'), k = pick(cand, rng), [st, rs] = p.steps[k];
-        return [`${p.title}: which reason belongs in step ${k + 1}?`, [rs, ...wrongReasons(rs, 3, rng)], `"${st}" is justified by the ${rs}.`, proofHTML(p, { blank: k })];
+        return [`${p.title}: which reason belongs in step ${k + 1}?`, [rs, ...wrongReasons(rs, 3, rng)], `"${st}" is justified by: ${rs}.`, proofHTML(p, { blank: k })];
       }],
       [topic, rng => {
         const p = pick(proofs, rng), cand = p.steps.map((s, i) => i).filter(i => p.steps[i][1] !== 'Given'), k = pick(cand, rng), [st, rs] = p.steps[k];
@@ -366,7 +366,7 @@
         const others = shuffle(cand.filter(i => i !== k), rng).slice(0, 2);
         const opts = [`Step ${k + 1}: the reason should not be "${wrong}"`, ...others.map(i => `Step ${i + 1}: the reason should not be "${p.steps[i][1]}"`), 'There is no error; the proof is correct', 'Step 1: those facts are not given', 'The last statement does not match the Prove statement'].slice(0, 4);
         return [`${p.title}: one reason in this proof is wrong. Where is the error?`, opts,
-          `Step ${k + 1} says "${st}". The correct reason is the ${rs}, not the ${wrong}.`, proofHTML(p, { swap: { i: k, reason: wrong } })];
+          `Step ${k + 1} says "${st}". The correct reason is "${rs}", not "${wrong}".`, proofHTML(p, { swap: { i: k, reason: wrong } })];
       }]
     ];
   }

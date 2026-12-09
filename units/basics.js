@@ -98,9 +98,52 @@ const Q = [
 ['proofs', 'Statement: "LM = MN". Reason: "M is the midpoint of LN (Given)". Which reason justifies LM = MN?', ['Definition of midpoint', 'Segment Addition Postulate', 'Transitive Property', 'Definition of angle bisector'], 'A midpoint splits a segment into two equal parts by definition.'],
 ['proofs', 'From 64 + m∠EGH = 128 to m∠EGH = 64, which property is used?', ['Subtraction Property of Equality', 'Substitution Property', 'Distributive Property', 'Reflexive Property'], 'Subtract 64 from both sides.'],
 ['proofs', 'From "m∠FGE + m∠EGH = m∠FGH" and "m∠FGE = 64", writing "64 + m∠EGH = m∠FGH" uses the', ['Substitution Property', 'Addition Property', 'Symmetric Property', 'Angle Addition Postulate'], 'You replaced m∠FGE with its equal value, 64.'],
-['proofs', 'Which property says "If m∠1 = m∠2 and m∠2 = m∠3, then m∠1 = m∠3"?', ['Transitive Property', 'Reflexive Property', 'Symmetric Property', 'Substitution of zero'], 'Transitive: equal to the same thing means equal to each other.'],
+['proofs', 'Which property says "If m∠1 = m∠2 and m∠2 = m∠3, then m∠1 = m∠3"?', ['Transitive Property', 'Reflexive Property', 'Symmetric Property', 'Addition Property of Equality'], 'Transitive: equal to the same thing means equal to each other.'],
 ['proofs', 'The last step of "Prove: GE bisects ∠FGH" should have which reason?', ['Definition of angle bisector', 'Angle Addition Postulate', 'Given', 'Subtraction Property'], 'Once the two halves are congruent, the definition of angle bisector finishes the proof.'],
-['proofs', '"AB = AB" is justified by the', ['Reflexive Property', 'Symmetric Property', 'Transitive Property', 'Segment Addition Postulate'], 'Anything equals itself.']
+['proofs', '"AB = AB" is justified by the', ['Reflexive Property', 'Symmetric Property', 'Transitive Property', 'Segment Addition Postulate'], 'Anything equals itself.'],
+/* ---- added set ---- */
+['naming', 'In the diagram, which three points are collinear?', ['X, Y, Z', 'P, Y, N', 'X, N, Z', 'P, X, Z'], 'X, Y and Z all lie on the same line in plane g.', PLANE],
+['naming', 'In the diagram, which point is NOT in plane g?', ['P', 'N', 'Y', 'X'], 'P is on the line above the plane; only Y on that line touches g.', PLANE],
+['naming', 'Which is the correct way to name the ray that starts at Y and passes through Z?', ['Ray YZ', 'Ray ZY', 'Segment YZ', 'Line ZY'], 'A ray is named with its endpoint first.'],
+['naming', 'How many lines can be drawn through two different points?', ['Exactly one', 'Exactly two', 'Infinitely many', 'None'], 'Through any two points there is exactly one line.'],
+['naming', 'Rays YX and YZ point in opposite directions along one line. What are they called?', ['Opposite rays', 'Collinear segments', 'Vertical rays', 'Congruent rays'], 'Opposite rays share an endpoint and together form a line.'],
+['naming', '∠ABC has its vertex at', ['B', 'A', 'C', 'the midpoint of AC'], 'The middle letter of an angle name is the vertex.'],
+['logic', 'In "If a figure is a square, then it has four right angles," what is the hypothesis?', ['A figure is a square', 'It has four right angles', 'If a figure is a square', 'Four right angles make a square'], 'The hypothesis is the part after "if" (without the word "if").'],
+['logic', 'What is the inverse of "If an angle is acute, then it measures less than 90°"?', ['If an angle is not acute, then it does not measure less than 90°', 'If an angle measures less than 90°, then it is acute', 'If an angle does not measure less than 90°, then it is not acute', 'An angle is acute if and only if it measures less than 90°'], 'Inverse = negate both parts, keep the order.'],
+['logic', '"If two angles are a linear pair, then they are supplementary." What is the converse, and is it true?', ['If two angles are supplementary, then they are a linear pair; false', 'If two angles are supplementary, then they are a linear pair; true', 'If two angles are not a linear pair, then they are not supplementary; false', 'If two angles are not supplementary, then they are not a linear pair; true'], 'Supplementary angles do not have to be next to each other (e.g., 100° and 80° in different places), so the converse is false.'],
+['logic', 'Which is a counterexample to "If a number is divisible by 2, then it is divisible by 4"?', ['6', '8', '7', '12'], '6 is divisible by 2 (hypothesis true) but not by 4 (conclusion false).'],
+['logic', 'Which biconditional is true?', ['An angle is straight if and only if it measures 180°', 'A number is even if and only if it is divisible by 4', 'A shape is a rectangle if and only if it has four sides', 'Two angles are congruent if and only if they are vertical'], 'Straight ↔ 180° works both ways. The others fail one direction.'],
+['logic', 'Which statement has the same truth value as "If x = 5, then x² = 25"?', ['If x² ≠ 25, then x ≠ 5', 'If x² = 25, then x = 5', 'If x ≠ 5, then x² ≠ 25', 'x = 5 if and only if x² = 25'], 'That is the contrapositive, which always matches the original. (The converse fails for x = −5.)'],
+['logic', 'A student says the counterexample to "If you live in California, then you live in Los Altos" is "someone who lives in Texas." What is wrong?', ['The hypothesis must be true: the counterexample must live in California but not in Los Altos', 'Nothing is wrong', 'A counterexample must make both parts true', 'Counterexamples only work for math statements'], 'A good counterexample: someone who lives in San Jose.'],
+['logic', 'The statement "If an animal is a dog, then it has four legs" is false. Why?', ['A dog that lost a leg is a dog without four legs', 'Cats also have four legs', 'Some four-legged animals are not dogs', 'Dogs are mammals'], 'The counterexample keeps the hypothesis true (a dog) and makes the conclusion false. Cats only show the converse is false.'],
+['sequences', 'Find the common difference of 14, 8.5, 3, −2.5, …', ['−5.5', '5.5', '−6', '−11'], '8.5 − 14 = −5.5, and it repeats.'],
+['sequences', 'An arithmetic sequence has a₁ = 7 and d = 3. What is a₄₀?', ['124', '127', '120', '1,227'], 'a₄₀ = 7 + 3(40 − 1) = 7 + 117 = 124.'],
+['sequences', 'An arithmetic sequence has a₄ = 10 and a₁₀ = 46. What is a₁?', ['−8', '4', '−2', '6'], 'd = (46 − 10) ÷ 6 = 6. a₁ = a₄ − 3d = 10 − 18 = −8.'],
+['sequences', 'A geometric sequence has a₂ = 12 and a₅ = 324. What is r?', ['3', '−3', '±3', '104'], 'r³ = 324 ÷ 12 = 27, so r = 3. An odd power has only one real root, so no ±.'],
+['sequences', 'A geometric sequence has a₃ = 5 and a₇ = 405. What are the possible values of r?', ['r = 3 or r = −3', 'r = 3 only', 'r = 81', 'r = 100'], 'r⁴ = 405 ÷ 5 = 81, so r = ±3. An even power allows both signs.'],
+['sequences', 'Which is the explicit formula for 5, 10, 20, 40, …?', ['aₙ = 5 · 2ⁿ⁻¹', 'aₙ = 5 + 5(n − 1)', 'aₙ = 2 · 5ⁿ⁻¹', 'aₙ = 5 · 2ⁿ'], 'Geometric with a₁ = 5 and r = 2. Check n = 1: 5 · 2⁰ = 5.'],
+['sequences', 'Which term of the arithmetic sequence 4, 11, 18, … equals 186?', ['27th', '26th', '28th', '25th'], '4 + 7(n − 1) = 186 → 7(n − 1) = 182 → n − 1 = 26 → n = 27.'],
+['sequences', 'Two terms are given: a₃ = 20 and a₆ = 160. If the sequence is geometric, what is r?', ['2', '±2', '8', '46⅔'], 'r³ = 160 ÷ 20 = 8, so r = 2.'],
+['segments', 'Find the midpoint of the segment from (−3, 8) to (7, −2).', ['(2, 3)', '(5, 5)', '(4, 6)', '(−5, 5)'], '((−3 + 7)/2, (8 − 2)/2) = (2, 3).'],
+['segments', 'M is the midpoint of AB, AM = 3x + 4 and MB = 5x − 8. Find AB.', ['44', '22', '6', '11'], '3x + 4 = 5x − 8 → x = 6. AM = 22, so AB = 44.'],
+['segments', 'B is between A and C, AB = 2x + 1, BC = 3x − 4 and AC = 27. Find BC.', ['14', '6', '13', '27'], '(2x + 1) + (3x − 4) = 27 → 5x − 3 = 27 → x = 6. BC = 3(6) − 4 = 14.'],
+['segments', 'Find the distance between (1, −2) and (7, 6).', ['10', '14', '8', '√28'], '√((7 − 1)² + (6 − (−2))²) = √(36 + 64) = √100 = 10.'],
+['segments', 'M is the midpoint of PQ with PM = x² − 4x and MQ = 12. Find all possible values of x.', ['x = 6 or x = −2', 'x = 6 only', 'x = −2 only', 'x = 4 or x = 3'], 'x² − 4x = 12 → x² − 4x − 12 = 0 → (x − 6)(x + 2) = 0. Both give PM = 12, which is positive, so both work.'],
+['segments', 'Points A, B, C are collinear and AC = AB + BC. Which point is between the other two?', ['B', 'A', 'C', 'You cannot tell'], 'The Segment Addition Postulate applies when B is between A and C.'],
+['segments', 'Q is the midpoint of PR. If PR = 9y − 3 and PQ = 4y + 1, find PR.', ['42', '21', '5', '24'], '2(4y + 1) = 9y − 3 → 8y + 2 = 9y − 3 → y = 5. PR = 9(5) − 3 = 42.'],
+['segments', 'A student solves LM = MN and gets x = 3 or x = −4. With MN = 2x + 1, which values are allowed?', ['x = 3 only', 'x = −4 only', 'Both', 'Neither'], 'x = 3 gives MN = 7. x = −4 gives MN = −7, and a length cannot be negative.'],
+['angles', 'B is in the interior of ∠ADC, m∠ADB = 37° and m∠ADC = 112°. Find m∠BDC.', ['75°', '149°', '56°', '37°'], 'Angle Addition: 37 + m∠BDC = 112 → 75°.'],
+['angles', 'Ray QS bisects ∠PQR and m∠PQR = 2x + 40. If m∠PQS = 3x − 10, find x.', ['15', '30', '10', '50'], 'm∠PQS = ½ m∠PQR: 3x − 10 = x + 20 → 2x = 30 → x = 15. Check: 3(15) − 10 = 35 and (2·15 + 40) ÷ 2 = 35.'],
+['angles', 'An angle measures 90°. It is', ['a right angle', 'an acute angle', 'an obtuse angle', 'a straight angle'], 'Exactly 90° is a right angle.'],
+['angles', 'Ray DE bisects ∠CDF. If m∠CDE = 47°, what is m∠CDF?', ['94°', '47°', '23.5°', '133°'], 'The bisector makes two 47° halves: 2 · 47 = 94.'],
+['angles', 'm∠AOB = 25°, m∠BOC = 40° and m∠COD = 25°, with the rays in order A, B, C, D. Which ray bisects ∠AOD?', ['None of the given rays; the bisector is at 45° from OA', 'OB', 'OC', 'Both OB and OC'], 'm∠AOD = 90°, so its bisector is 45° from OA. OB is at 25° and OC at 65°.'],
+['angles', 'Two angles are congruent. What can you say about their measures?', ['They are equal', 'They add to 90°', 'They add to 180°', 'They share a vertex'], 'Congruent angles have equal measures (definition of congruent angles).'],
+['proofs', 'From 3x − 7 = 20 to 3x = 27, which property is used?', ['Addition Property of Equality', 'Subtraction Property of Equality', 'Distributive Property', 'Multiplication Property of Equality'], 'Add 7 to both sides.'],
+['proofs', 'From 4(x + 2) = 36 to 4x + 8 = 36, which property is used?', ['Distributive Property', 'Substitution Property', 'Addition Property of Equality', 'Division Property of Equality'], 'Multiply 4 through the parentheses.'],
+['proofs', 'From AB = CD to CD = AB, which property is used?', ['Symmetric Property', 'Reflexive Property', 'Transitive Property', 'Substitution Property'], 'Symmetric: if a = b, then b = a.'],
+['proofs', 'A proof says "∠1 ≅ ∠2, so m∠1 = m∠2." What is the reason?', ['Definition of congruent angles', 'Reflexive Property', 'Angle Addition Postulate', 'Definition of angle bisector'], 'Congruent angles have equal measures by definition.'],
+['proofs', 'Given: B is the midpoint of AC. A student writes "AB + BC = AC, Definition of midpoint." What is wrong?', ['That statement comes from the Segment Addition Postulate; the midpoint definition gives AB = BC', 'Nothing is wrong', 'It should be the Reflexive Property', 'It should be the Angle Addition Postulate'], 'Definition of midpoint → equal halves. Segment Addition → part + part = whole.'],
+['proofs', 'In the proof of #10, which step must come BEFORE "x = 9"?', ['5x + 3 + 13(⅓x) + x = 32(⅓x)', 'AB = 48 and BC = 48', 'AB = BC', 'B is the midpoint of AC'], 'You substitute y = ⅓x and solve first; the lengths and the conclusion come after.']
 ];
 
 
@@ -131,29 +174,29 @@ const GENS = [
 }],
 ['sequences', r => {
   const a1 = ri(r, -20, 20), d = nz(r, -9, 9), n = ri(r, 20, 80);
-  return [`What is the ${n}th term of the arithmetic sequence ${[0, 1, 2, 3].map(i => num(a1 + d * i)).join(', ')}, …?`, C.distinct4(num(a1 + d * (n - 1)), [num(a1 + d * n), num(a1 * d * (n - 1)), num(a1 + d * (n - 2)), num(d * (n - 1))], r),
-    `d = ${d}, so a${sub(n)} = ${a1} + ${d}(${n} − 1) = ${num(a1 + d * (n - 1))}.`];
+  return [`What is the ${ord(n)} term of the arithmetic sequence ${[0, 1, 2, 3].map(i => num(a1 + d * i)).join(', ')}, …?`, C.distinct4(num(a1 + d * (n - 1)), [num(a1 + d * n), num(a1 * d * (n - 1)), num(a1 + d * (n - 2)), num(d * (n - 1))], r),
+    `d = ${num(d)}, so a${sub(n)} = ${num(a1)} ${d < 0 ? '−' : '+'} ${Math.abs(d)}(${n} − 1) = ${num(a1 + d * (n - 1))}.`];
 }],
 ['segments', r => {
   const M = [ri(r, -8, 8), ri(r, -8, 8)], P = [ri(r, -10, 10), ri(r, -10, 10)], Q = [2 * M[0] - P[0], 2 * M[1] - P[1]];
   if (P[0] === M[0] || P[1] === M[1]) return GENS[3][1](r);
   const f = p => `(${num(p[0])}, ${num(p[1])})`;
   return [`M${f(M)} is the midpoint of PQ and P = ${f(P)}. What are the coordinates of Q?`, C.distinct4(f(Q), [f([(M[0] + P[0]) / 2, (M[1] + P[1]) / 2]), f([P[0] - 2 * M[0], P[1] - 2 * M[1]]), f([M[0] - P[0], M[1] - P[1]]), f([2 * P[0] - M[0], 2 * P[1] - M[1]]), f([Q[0], -Q[1]]), f([Q[1], Q[0]])], r),
-    `Double the midpoint and subtract the known endpoint: Q = (2·${num(M[0])} − ${num(P[0])}, 2·${num(M[1])} − ${num(P[1])}) = ${f(Q)}.`];
+    `Double the midpoint and subtract the known endpoint: Q = (2(${num(M[0])}) − (${num(P[0])}), 2(${num(M[1])}) − (${num(P[1])})) = ${f(Q)}.`];
 }],
 ['segments', r => {
   const x = ri(r, 2, 12), a = ri(r, 2, 7), c = ri(r, 2, 7), b = ri(r, -9, 12), d = ri(r, -9, 12);
   const AB = a * x + b, BC = c * x + d; if (AB <= 0 || BC <= 0) return GENS[4][1](r);
   const e = ri(r, 1, a + c - 1), f = AB + BC - e * x;
   return [`B is between A and C. AB = ${lin(a, b)}, BC = ${lin(c, d)} and AC = ${lin(e, f)}. Find AC.`, C.distinct4(num(AB + BC), [num(x), num(AB), num(AB + BC + a + c), num(BC)], r),
-    `AB + BC = AC: ${a + c}x + ${b + d} = ${e}x + ${f} → x = ${x}. AC = ${AB} + ${BC} = ${AB + BC}.`];
+    `AB + BC = AC: ${lin(a + c, b + d)} = ${lin(e, f)} → x = ${x}. AC = ${AB} + ${BC} = ${AB + BC}.`];
 }],
 ['segments', r => {
   const k = pk(r, [-4, -3, -2, 2, 3, 4, 5]), v = (k > 0 ? 1 : -1) * ri(r, 1, 6), w = -(k > 0 ? 1 : -1) * ri(r, 1, 6), a = pk(r, [1, 2, -1, -2]);
   const b = k - a * (v + w), c = a * v * w;
-  const poly = `${a === 1 ? '' : a === -1 ? '−' : a}x²${sgn(b)}${c ? (c < 0 ? ' − ' + -c : ' + ' + c) : ''}`;
-  return [`M is the midpoint of LN with LM = ${poly} and MN = ${num(k)}x. Find all possible values of x.`, C.distinct4(`x = ${v} only`, [`x = ${w} only`, `x = ${v} or x = ${w}`, `x = ${-v} only`, `x = ${-v} or x = ${-w}`], r),
-    `Set LM = MN and solve: ${a === 1 ? '' : a === -1 ? '−' : a}${fac(v)}${fac(w)} = 0 → x = ${v} or ${w}. x = ${w} makes MN = ${k * w}, a negative length, so only x = ${v} (MN = ${k * v}).`];
+  const poly = `${a === 1 ? '' : a === -1 ? '−' : num(a)}x²${sgn(b)}${c ? (c < 0 ? ' − ' + -c : ' + ' + c) : ''}`;
+  return [`M is the midpoint of LN with LM = ${poly} and MN = ${num(k)}x. Find all possible values of x.`, C.distinct4(`x = ${num(v)} only`, [`x = ${num(w)} only`, `x = ${num(v)} or x = ${num(w)}`, `x = ${num(-v)} only`, `x = ${num(-v)} or x = ${num(-w)}`], r),
+    `Set LM = MN and solve: ${a === 1 ? '' : a === -1 ? '−' : num(a)}${fac(v)}${fac(w)} = 0 → x = ${num(v)} or ${num(w)}. x = ${num(w)} makes MN = ${num(k * w)}, a negative length, so only x = ${num(v)} (MN = ${num(k * v)}).`];
 }],
 ['angles', r => {
   const x = ri(r, 3, 15), a = ri(r, 2, 6), c = a + ri(r, 1, 4), b = ri(r, 5, 30), d = a * x + b - c * x;
@@ -167,6 +210,7 @@ const GENS = [
     `m∠BDC = 2 · ${t} = ${2 * t}°, then m∠ADC = 2 · ${2 * t} = ${4 * t}°.`, F.rays([[100, 'A'], [70, 'B'], [45, 'J'], [18, 'C']], { arcs: [[1, 2, t + '°']] })];
 }]
 ];
+function ord(n) { const t = n % 100, e = n % 10; return n + (t >= 11 && t <= 13 ? 'th' : e === 1 ? 'st' : e === 2 ? 'nd' : e === 3 ? 'rd' : 'th'); }
 function fac(v) { return v < 0 ? `(x + ${-v})` : `(x − ${v})`; }
 function sub(n) { return String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join(''); }
 

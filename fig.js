@@ -95,7 +95,7 @@ function tri(P, o = {}) {
 
 /* Rays from one vertex. rays: [[angleDegrees, label]], o.arcs: [[fromIndex, toIndex, text]]. */
 function rays(list, o = {}) {
-  const id = 'ar' + (++uid), V = o.at || [160, 190], L = 150;
+  const id = "ar" + (++uid), V = o.at || [160, 190], L = 135;
   let s = `<svg viewBox="0 0 320 210" class="qsvg" role="img" aria-label="${o.aria || 'Rays from a common vertex'}">${arrowDefs(id)}<g stroke="currentColor" stroke-width="2.2">`;
   list.forEach(([a]) => { const t = a * Math.PI / 180; s += `<path d="M${V[0]} ${V[1]}L${r1(V[0] + Math.cos(t) * L)} ${r1(V[1] - Math.sin(t) * L)}" marker-end="url(#${id})"/>`; });
   s += '</g>';

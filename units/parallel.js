@@ -22,7 +22,7 @@ const PAIRS = [
 const TWO = `<svg viewBox="0 0 320 130" class="qsvg" role="img" aria-label="Two intersecting lines with angles 1 and 2 forming a linear pair"><g stroke="currentColor" stroke-width="2.2"><path d="M20 110L300 60"/><path d="M190 120L240 10"/></g>${F.txt(198, 70, '1')}${F.txt(236, 66, '2')}</svg>`;
 const THREE = `<svg viewBox="0 0 320 130" class="qsvg" role="img" aria-label="Angles 1, 2 and 3 side by side along a straight line"><g stroke="currentColor" stroke-width="2.2"><path d="M20 112H300"/><path d="M170 112L120 14"/><path d="M170 112L215 14"/></g>${F.txt(128, 104, '1')}${F.txt(168, 80, '2')}${F.txt(206, 104, '3')}</svg>`;
 const XHK = (n) => `<svg viewBox="0 0 320 140" class="qsvg" role="img" aria-label="Lines JL and MK cross at H${n ? ', ray HN' : ''}"><g stroke="currentColor" stroke-width="2.2"><path d="M20 90H300"/><path d="M110 30L240 125"/>${n ? '<path d="M178 90L222 14"/>' : ''}</g>${F.txt(30, 110, 'J', { it: 1 })}${F.txt(292, 110, 'L', { it: 1 })}${F.txt(108, 22, 'M', { it: 1 })}${F.txt(250, 136, 'K', { it: 1 })}${F.txt(172, 112, 'H', { it: 1 })}${n ? F.txt(228, 14, 'N', { it: 1 }) : ''}</svg>`;
-const PERP = F.rays([[150, 'B'], [90, 'A'], [40, 'J'], [10, 'C']], { arcs: [[2, 3, '20°']], aria: 'Rays DB, DA, DJ and DC; DA is perpendicular to DC' });
+const PERP = F.rays([[170, 'B'], [100, 'A'], [30, 'J'], [10, 'C']], { arcs: [[2, 3, '20°']], aria: 'Rays DB, DA, DJ and DC; DA is perpendicular to DC' });
 const TRI = `<svg viewBox="0 0 320 130" class="qsvg" role="img" aria-label="Triangle between parallel lines a and b with angles 1 at the top, 2 and 3 at the bottom"><g stroke="currentColor" stroke-width="2.2"><path d="M20 20H300M20 110H300"/><path d="M90 110L150 20L230 110" fill="none"/></g>${F.txt(150, 40, '1')}${F.txt(108, 102, '2')}${F.txt(210, 102, '3')}${F.txt(310, 24, 'a', { it: 1 })}${F.txt(310, 114, 'b', { it: 1 })}</svg>`;
 
 const LESSONS = [
@@ -93,6 +93,39 @@ const Q = [
 ['transversal', 'Lines m and n are NOT parallel. Which pair of angles must still be congruent?', ['∠1 and ∠4 (vertical angles)', '∠1 and ∠5 (corresponding)', '∠3 and ∠6 (alternate interior)', '∠2 and ∠7 (alternate exterior)'], 'Vertical angles are congruent whenever two lines cross. The others need parallel lines.', F.transversal({ par: false })],
 ['proofs', 'Given ∠3 ≅ ∠6. Which conclusion and reason are correct?', ['m ∥ n by the Converse of the Alternate Interior Angles Theorem', 'm ∥ n by the Alternate Interior Angles Theorem', '∠3 and ∠6 are supplementary by the Linear Pair Postulate', 'm ⊥ n by the definition of perpendicular'], 'Congruent alternate interior angles prove the lines parallel (converse).', F.transversal({ par: false })],
 ['proofs', 'Given m ∥ n and m∠1 = 112°. A student writes "m∠5 = 112° by the Alternate Interior Angles Theorem." What is wrong?', ['∠1 and ∠5 are corresponding angles, so the reason should be the Corresponding Angles Postulate', 'm∠5 should be 68°', 'The lines must be proved parallel first', 'Nothing is wrong'], 'The measure is right, but ∠1 and ∠5 are in the same position at each crossing: corresponding.', F.transversal()],
+/* ---- added set ---- */
+['pairs', 'The supplement of an angle is 3 times its complement. Find the angle.', ['45°', '30°', '60°', '135°'], '180 − x = 3(90 − x) → 180 − x = 270 − 3x → 2x = 90 → x = 45°.'],
+['pairs', 'An angle measures 28°. What is its supplement?', ['152°', '62°', '28°', '332°'], '180 − 28 = 152.'],
+['pairs', 'An angle measures 71°. What is its complement?', ['19°', '109°', '29°', '71°'], '90 − 71 = 19.'],
+['pairs', 'Two lines intersect and one angle is 35°. What are the other three angles?', ['145°, 35°, 145°', '35°, 35°, 35°', '55°, 35°, 55°', '145°, 145°, 145°'], 'Its vertical angle is 35°, and both linear-pair neighbors are 180 − 35 = 145°.'],
+['pairs', 'Two angles are complementary and congruent. What is each angle?', ['45°', '90°', '30°', '60°'], 'x + x = 90 → x = 45.'],
+['pairs', 'If two angles form a linear pair and are congruent, each angle is', ['90°', '45°', '180°', '60°'], 'x + x = 180 → x = 90. That is why perpendicular lines make four right angles.'],
+['pairs', '∠A and ∠B are vertical angles, m∠A = (x² − 10)° and m∠B = (3x)°. Find all possible values of x.', ['x = 5 only', 'x = −2 only', 'x = 5 or x = −2', 'x = 10 or x = 3'], 'x² − 10 = 3x → (x − 5)(x + 2) = 0. x = −2 gives m∠B = −6°, which is impossible, so only x = 5 (both 15°).'],
+['pairs', 'Which pair of angles must be adjacent?', ['A linear pair', 'Complementary angles', 'Supplementary angles', 'Congruent angles'], 'A linear pair shares a side by definition. The others can be anywhere.'],
+['transversal', 'Lines m ∥ n and m∠7 = 64°. Find m∠1.', ['116°', '64°', '26°', '296°'], '∠7 is a "small" angle and ∠1 is a "big" one, so they are supplementary: 180 − 64 = 116°.', F.transversal({ labels: { 7: '64°' } })],
+['transversal', 'Lines m ∥ n and m∠4 = 121°. Find m∠5.', ['121°', '59°', '31°', '239°'], '∠4 and ∠5 are alternate interior angles, so they are congruent.', F.transversal({ labels: { 4: '121°' } })],
+['transversal', 'Lines m ∥ n. Which angles are corresponding to each other?', ['∠4 and ∠8', '∠4 and ∠5', '∠4 and ∠6', '∠4 and ∠1'], 'Both are in the lower-right position at their crossing.', F.transversal()],
+['transversal', 'Lines m ∥ n, m∠1 = (4x + 12)° and m∠8 = (6x − 28)°. Find m∠1.', ['92°', '20°', '88°', '112°'], '∠1 and ∠8 are alternate exterior angles, so they are congruent: 4x + 12 = 6x − 28 → x = 20. m∠1 = 92°.', F.transversal({ labels: { 1: '4x+12', 8: '6x−28' } })],
+['transversal', 'Lines m ∥ n, m∠3 = (5x)° and m∠5 = (3x + 4)°. Find m∠3.', ['110°', '22°', '70°', '90°'], 'Same-side interior angles are supplementary: 8x + 4 = 180 → x = 22. m∠3 = 110°.', F.transversal({ labels: { 3: '5x', 5: '3x+4' } })],
+['transversal', 'Lines m ∥ n. How many of the 8 angles are congruent to ∠2?', ['3 others (∠3, ∠6, ∠7)', '1 other (∠6)', '7 others', 'None'], 'With parallel lines the four "small" angles match: ∠2, ∠3, ∠6, ∠7.', F.transversal()],
+['transversal', 'Lines m ∥ n and the transversal is perpendicular to m. What is m∠6?', ['90°', '45°', '180°', 'It cannot be found'], 'Every angle at both crossings is 90°.'],
+['transversal', 'Which pair of angles is supplementary when m ∥ n, but NOT congruent?', ['∠3 and ∠5', '∠3 and ∠6', '∠2 and ∠7', '∠1 and ∠5'], 'Same-side interior angles add to 180°. The other pairs are congruent.', F.transversal()],
+['proofs', 'Which theorem is used to prove that two lines are parallel?', ['Converse of the Alternate Interior Angles Theorem', 'Alternate Interior Angles Theorem', 'Vertical Angles Theorem', 'Linear Pair Postulate'], 'Converses go from angles to parallel lines.'],
+['proofs', 'Given ∠1 ≅ ∠5. What can you conclude, and why?', ['m ∥ n by the Converse of the Corresponding Angles Postulate', 'm ∥ n by the Corresponding Angles Postulate', '∠1 and ∠5 are vertical angles', 'm ⊥ n by the Linear Pair Postulate'], 'Congruent corresponding angles prove the lines parallel.', F.transversal({ par: false })],
+['proofs', 'In the proof "Given ∠2 ≅ ∠7, prove m ∥ n," which step connects ∠2 to an angle at the bottom crossing?', ['∠2 ≅ ∠3 (Vertical Angles Theorem), then ∠3 ≅ ∠7 (Transitive)', '∠2 ≅ ∠6 (Corresponding Angles Postulate)', '∠2 ≅ ∠7 (Alternate Exterior Angles Theorem)', '∠2 and ∠4 are a linear pair'], 'You cannot use the Corresponding Angles Postulate yet: it needs the lines to be parallel, which is what you are proving.', F.transversal({ par: false })],
+['proofs', 'A student writes "∠3 ≅ ∠6, Given; m ∥ n, Alternate Interior Angles Theorem." What is wrong?', ['It needs the Converse of the Alternate Interior Angles Theorem', 'It needs the Vertical Angles Theorem', '∠3 and ∠6 are corresponding, not alternate interior', 'Nothing is wrong'], 'Going from angles to parallel lines uses the converse.', F.transversal({ par: false })],
+['proofs', 'Which reason justifies "m∠5 + m∠7 = 180°" when ∠5 and ∠7 form a linear pair?', ['Linear Pair Postulate', 'Vertical Angles Theorem', 'Corresponding Angles Postulate', 'Angle Bisector Theorem'], 'Angles in a linear pair are supplementary.'],
+['proofs', 'In the exterior-angle proof (#14), why is m∠6 + m∠3 = 180° when ∠3 is outside the triangle next to interior ∠6?', ['∠6 and ∠3 form a linear pair', '∠6 and ∠3 are vertical angles', '∠6 and ∠3 are alternate interior angles', 'The Triangle Angle Sum Theorem'], 'They share a side and their outer sides form line b.'],
+['proofs', 'What is the reason for the last step of the triangle sum proof, going from m∠2 + m∠1 + m∠3 = 180° to m∠1 + m∠2 + m∠3 = 180°?', ['Commutative Property of Addition', 'Substitution Property', 'Reflexive Property', 'Triangle Angle Sum Theorem'], 'Only the order of the terms changed. (Using the Triangle Angle Sum Theorem would be circular: that is what you are proving.)'],
+['proofs', 'Which reason justifies "∠2 ≅ ∠3" when ∠2 and ∠3 are across from each other where two lines cross?', ['Vertical Angles Theorem', 'Linear Pair Postulate', 'Alternate Interior Angles Theorem', 'Definition of angle bisector'], 'Opposite angles at a crossing are vertical angles.'],
+['slopes', 'What is the slope of a line perpendicular to y = −4x + 7?', ['1/4', '−1/4', '4', '−4'], 'Opposite reciprocal of −4 is 1/4.'],
+['slopes', 'Which line is parallel to y = −2x + 5?', ['4x + 2y = 9', 'y = 2x + 5', 'y = ½x − 2', 'x − 2y = 4'], '4x + 2y = 9 → y = −2x + 4.5: slope −2.'],
+['slopes', 'Write the line through (3, −1) parallel to y = 2x − 6.', ['y = 2x − 7', 'y = 2x − 1', 'y = −½x + ½', 'y = 2x + 5'], 'Slope 2: −1 = 2(3) + b → b = −7.'],
+['slopes', 'Write the line through (4, 2) perpendicular to y = 2x + 1.', ['y = −½x + 4', 'y = 2x − 6', 'y = −½x + 2', 'y = ½x'], 'Slope −½: 2 = −½(4) + b → b = 4.'],
+['slopes', 'What is the slope of a horizontal line?', ['0', 'Undefined', '1', '−1'], 'Horizontal lines have no rise.'],
+['slopes', 'What is the slope of a line perpendicular to the line x = 4?', ['0', 'Undefined', '4', '−¼'], 'x = 4 is vertical, so a perpendicular line is horizontal with slope 0.'],
+['slopes', 'Lines with slopes 3/4 and −4/3 are', ['perpendicular', 'parallel', 'the same line', 'neither'], '(3/4)(−4/3) = −1.'],
+['slopes', 'Line l goes through (0, 2) and (3, 8). Line k goes through (1, 1) and (5, 9). How are they related?', ['Parallel', 'Perpendicular', 'Neither', 'The same line'], 'Both have slope 2 (6/3 and 8/4), and (1, 1) is not on l (l at x = 1 is 4), so they are parallel, not the same line.'],
 ];
 
 
@@ -147,8 +180,8 @@ const GENS = [
   const bs = Number.isInteger(b) ? n2s(b) : `${b < 0 ? '−' : ''}${fracStr(Math.abs(b * Math.abs(m)), Math.abs(m))}`;
   const sl = `${-1 / m > 0 ? '' : '−'}1/${Math.abs(m)}`;
   const yb = v => v === '0' ? '' : v.startsWith('−') ? ` − ${v.slice(1)}` : ` + ${v}`;
-  return [`Which line passes through (${x0}, ${y0}) and is perpendicular to y = ${n2s(m)}x + 5?`, C.distinct4(`y = ${sl}x${yb(bs)}`, [`y = ${n2s(m)}x${yb(n2s(y0 - m * x0))}`, `y = ${n2s(m)}x${yb(bs)}`, `y = ${sl}x${yb(n2s(-y0))}`, `y = ${sl.startsWith('−') ? sl.slice(1) : '−' + sl}x${yb(bs)}`, `y = ${sl}x${yb(n2s(y0))}`, `y = ${sl}x + 5`], r),
-    `Perpendicular slope = ${sl}. Then ${y0} = (${sl})(${x0}) + b → b = ${bs}.`];
+  return [`Which line passes through (${n2s(x0)}, ${n2s(y0)}) and is perpendicular to y = ${n2s(m)}x + 5?`, C.distinct4(`y = ${sl}x${yb(bs)}`, [`y = ${n2s(m)}x${yb(n2s(y0 - m * x0))}`, `y = ${n2s(m)}x${yb(bs)}`, `y = ${sl}x${yb(n2s(-y0))}`, `y = ${sl.startsWith('−') ? sl.slice(1) : '−' + sl}x${yb(bs)}`, `y = ${sl}x${yb(n2s(y0))}`, `y = ${sl}x + 5`], r),
+    `Perpendicular slope = ${sl}. Then ${n2s(y0)} = (${sl})(${n2s(x0)}) + b → b = ${bs}.`];
 }]
 ];
 function n2s(v) { return String(v).replace('-', '−'); }
