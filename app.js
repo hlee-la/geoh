@@ -1,0 +1,239 @@
+/* GeoH app: renders views using GEOH (course + units) and GEOH_CORE (pure logic). */
+{
+const C = window.GEOH_CORE, B = window.GEOH;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = C.makeStore(() => window.localStorage);
+const main = $('#app'), tabs = $('#tabs');
+const figOf = q => q && q.fig ? `<div class="qfig">${q.fig}</div>` : '';
+const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const semOf = u => C.semOf(u, B.semesters);
+const unitsIn = s => C.unitsIn(s, B.units, B.semesters);
+let cleanup = null, ex = null, tick = null;
+
+const setAccent = color => { document.documentElement.style.setProperty('--acc', color || 'var(--brand)'); };
+const best = key => { const h = store.get('hist_' + key, []); return Array.isArray(h) && h.length ? Math.max(...h.map(x => x.p)) : null; };
+const pstats = u => store.get('pstats_' + u.id, {}) || {};
+const unitMastery = u => { const m = C.mastery(pstats(u), u.topics).filter(x => x.pct !== null); return m.length ? Math.round(m.reduce((a, x) => a + x.pct, 0) / m.length) : null; };
+const bar = (pct, low) => `<div class="bar" role="img" aria-label="${pct ?? 0}%"><i style="width:${pct ?? 0}%;${low ? 'background:var(--bad)' : ''}"></i></div>`;
+
+/* ---------- HOME ---------- */
+function home() {
+  setAccent(null);
+  tabs.innerHTML = `<a href="#home" class="on">Units</a>` + B.semesters.map(s => `<a href="#final-${s.id}">${esc(s.short)} final</a>`).join('');
+  const last = B.units.find(u => u.id === store.get('lastUnit', null));
+  main.innerHTML = `<div class="wrap">${last ? `<a class="resume" href="#u-${last.id}-learn" style="--acc:${last.color}"><span class="num">${esc(last.num)}</span><span><span class="muted">Pick up where you left off</span><b>${esc(last.title)}</b></span><span class="go">→</span></a>` : ''}
+  ${B.semesters.map(s => {
+    const us = unitsIn(s), d = C.daysUntil(s.final), qn = us.reduce((a, u) => a + u.qs.length, 0), gn = us.reduce((a, u) => a + u.gq.length, 0), bf = best('final_' + s.id);
+    return `<section class="sem" aria-labelledby="h-${s.id}"><div class="semhead"><h2 id="h-${s.id}">${esc(s.name)}</h2>
+    <p class="muted">Final exam <b>${fmt(s.final)}</b>${d > 1 ? ` · ${d} days away` : d === 1 ? ' · tomorrow' : d === 0 ? ' · today' : ' · done'} · units through ${fmt(s.cutoff)} count toward it</p></div>
+    ${us.length ? `<div class="units">${us.map(u => { const m = unitMastery(u), b = best(u.id); return `<a class="ucard" href="#u-${u.id}-learn" style="--acc:${u.color}">
+      <span class="num">${esc(u.num)}</span><span class="ubody"><span class="muted">${esc(u.group || 'Unit ' + u.num)}${u.testDate ? ' · test ' + fmt(u.testDate) : ''}</span><h3>${esc(u.title)}</h3><span class="sum">${esc(u.summary)}</span>
+      <span class="ustat">${bar(m, m !== null && m < 70)}<span>${m === null ? 'Not practiced yet' : 'Practice ' + m + '%'}${b === null ? '' : ' · best test ' + b + '%'}</span></span></span></a>`; }).join('')}</div>
+    <div class="finalrow"><a class="btn pri" href="#final-${s.id}">Practice the ${esc(s.short.toLowerCase())} final</a><span class="muted">${qn} questions${gn ? ` + ${gn} question makers` : ''} from ${plural(us.length, 'unit')}${bf === null ? '' : ' · best ' + bf + '%'}</span></div>`
+    : `<p class="empty">No units yet. Units dated ${fmt(s.start)} to ${fmt(s.cutoff)} will appear here.</p>`}</section>`;
+  }).join('')}</div>`;
+}
+
+/* ---------- UNIT ---------- */
+const TABL = { learn: 'Learn', explore: 'See it work', cards: 'Flashcards', practice: 'Practice', test: 'Unit test' };
+function unit(u, tab) {
+  setAccent(u.color);
+  store.set('lastUnit', u.id);
+  tabs.innerHTML = `<a href="#home">← Units</a>` + C.TABS.filter(k => k !== 'explore' || u.explore).map(k => `<a href="#u-${u.id}-${k}" class="${k === tab ? 'on' : ''}">${k === 'explore' && u.explore.label ? esc(u.explore.label) : TABL[k]}</a>`).join('');
+  main.innerHTML = `<div class="wrap"><div class="crumb"><span class="num sm">${esc(u.num)}</span><div><span class="muted">${esc(u.group || 'Unit ' + u.num)} · ${esc(semOf(u).name)}</span><h2>${esc(u.title)}</h2></div></div><div id="ub"></div></div>`;
+  ({ learn, explore, cards, practice, test })[tab](u, $('#ub'));
+}
+
+function learn(u, ub) {
+  ub.innerHTML = (u.goals ? `<div class="goals"><h3>By the end of this unit you can</h3><ul>${u.goals.map(g => `<li>${g}</li>`).join('')}</ul></div>` : '') +
+    (u.hero ? `<div class="grid2"><div class="panel herobox">${u.hero}</div><div class="panel info" id="info" aria-live="polite"></div></div><div class="chips" id="partChips" aria-label="Diagram parts"></div>` : '') +
+    `<h2 class="sec">The big ideas</h2><div class="lessons">${u.lessons.map(([k, t, h, tip]) => `<article class="lesson"><h3>${t}</h3>${h}<div class="tip"><b>Exam tip:</b> ${tip}</div><button class="ghost" data-go="${k}">Practice this topic →</button></article>`).join('')}</div>`;
+  if (u.hero && u.parts) {
+    const show = p => {
+      $$('.herobox .part').forEach(g => g.classList.toggle('hi', g.dataset.p === p));
+      $$('#partChips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.p === p));
+      const [t, d] = u.parts[p];
+      $('#info').innerHTML = `<span class="muted">Tap any part of the diagram</span><h3>${t}</h3><p>${d}</p>`;
+    };
+    $('#partChips').innerHTML = Object.keys(u.parts).map(k => `<button class="chip" data-p="${k}" aria-pressed="false">${u.parts[k][0].split(' (')[0]}</button>`).join('');
+    $$('.herobox .part').forEach(g => { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.addEventListener('click', () => show(g.dataset.p)); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(g.dataset.p); } }); });
+    $$('#partChips .chip').forEach(c => c.addEventListener('click', () => show(c.dataset.p)));
+    show(u.defaultPart || Object.keys(u.parts)[0]);
+  }
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => { pTopic[u.id] = b.dataset.go; location.hash = `u-${u.id}-practice`; }));
+}
+
+function explore(u, ub) { ub.innerHTML = u.explore.html; cleanup = u.explore.init() || null; }
+
+function cards(u, ub) {
+  ub.innerHTML = `<p class="muted">Tap the card (or press Space) to flip. Cards you mark "Again" come back until you know them all.</p>
+  <div class="card3d"><div class="flip" id="flip" tabindex="0" role="button" aria-label="Flip card"><div class="face front" id="fFront"></div><div class="face back" id="fBack"></div></div></div>
+  <div class="stepper center"><button id="fAgain">Again</button><button class="pri" id="fGot">Got it ✓</button><button class="ghost" id="fReset">Shuffle and restart</button></div><p class="muted center" id="fStat" aria-live="polite"></p>`;
+  let deck = [], known = 0;
+  const flip = $('#flip');
+  const show = () => {
+    flip.classList.remove('f');
+    if (!deck.length) { $('#fFront').textContent = 'Deck mastered!'; $('#fBack').textContent = 'Shuffle and restart to go again.'; $('#fStat').textContent = `All ${u.cards.length} cards known.`; $('#fGot').disabled = $('#fAgain').disabled = true; return; }
+    $('#fGot').disabled = $('#fAgain').disabled = false;
+    const [t, d] = deck[0];
+    $('#fFront').textContent = t;
+    setTimeout(() => { const k = $('#fBack'); if (k && deck[0] && deck[0][0] === t) k.textContent = d; }, 160);
+    $('#fStat').textContent = `${known} of ${u.cards.length} known · ${plural(deck.length, 'card')} left`;
+  };
+  const reset = () => { deck = C.shuffle(u.cards); known = 0; show(); };
+  flip.addEventListener('click', () => flip.classList.toggle('f'));
+  flip.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip.classList.toggle('f'); } });
+  $('#fGot').onclick = () => { if (!deck.length) return; deck = C.deckGot(deck); known++; show(); };
+  $('#fAgain').onclick = () => { if (!deck.length) return; deck = C.deckAgain(deck); show(); };
+  $('#fReset').onclick = reset;
+  reset();
+}
+
+const pTopic = {}, pSeen = {};
+let pCur = null;
+function practice(u, ub) {
+  const key = 'pstats_' + u.id, mkey = 'missed_' + u.id;
+  let stats = pstats(u), missed = store.get(mkey, []), cur = null;
+  const all = u.qs.concat(u.gq), seen = pSeen[u.id] = pSeen[u.id] || {};
+  if (!Array.isArray(missed)) missed = [];
+  pTopic[u.id] = pTopic[u.id] || 'all';
+  ub.innerHTML = `<p class="muted">Pick a topic, answer, and read the explanation. Questions you miss go into "Missed" so you can redo them.</p><div class="chips" id="pTopics" role="group" aria-label="Topics"></div>
+  <div class="grid2"><div class="panel" id="pBox" aria-live="polite"></div><div class="panel soft"><h3>Topic mastery</h3><div id="mastery"></div><button class="ghost" id="mReset">Reset practice stats</button></div></div>`;
+  const drawChips = () => {
+    const live = missed.filter(id => all.some(q => q.id === id));
+    $('#pTopics').innerHTML = [['all', 'All topics'], ...Object.entries(u.topics), ['missed', `Missed (${live.length})`]].map(([k, v]) => `<button class="chip" data-t="${k}" aria-pressed="${k === pTopic[u.id]}" ${k === 'missed' && !live.length ? 'disabled' : ''}>${esc(v)}</button>`).join('');
+    $$('#pTopics .chip').forEach(c => c.addEventListener('click', () => { pTopic[u.id] = c.dataset.t; next(); }));
+  };
+  const drawM = () => { $('#mastery').innerHTML = C.mastery(stats, u.topics).map(m => `<div class="trow"><span>${esc(m.label)}</span>${bar(m.pct, m.pct !== null && m.pct < 70)}<span>${m.pct === null ? '–' : m.pct + '%'}</span></div>`).join('') + '<p class="muted">Red means under 70%. Re-read that lesson card, then practice it again.</p>'; };
+  const next = () => {
+    let t = pTopic[u.id];
+    let P = t === 'all' ? all : t === 'missed' ? all.filter(q => missed.includes(q.id)) : all.filter(q => q.t === t);
+    if (!P.length) { pTopic[u.id] = t = 'all'; P = all; }
+    drawChips();
+    const pick = C.nextPractice(P, seen[t], Math.random);
+    seen[t] = C.notePracticed(seen[t], pick.id, P);
+    const q = pick.gen === undefined ? pick : C.genQ(u, pick.gen);
+    cur = pCur = { q, opts: C.shuffle(q.o) };
+    $('#pBox').innerHTML = `<span class="tag">${esc(u.topics[q.t])}</span>${q.generated ? '<span class="tag gen" title="A new version is made every time">Fresh numbers</span>' : ''}<div class="q">${esc(q.q)}</div>${figOf(q)}<div class="opts">${cur.opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="key">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div><div id="pFb"></div>`;
+    $$('#pBox .opt').forEach(b => b.addEventListener('click', () => answer(+b.dataset.i)));
+  };
+  const answer = i => {
+    const { q, opts } = cur, ok = opts[i] === q.a;
+    $$('#pBox .opt').forEach((b, j) => { b.disabled = true; if (opts[j] === q.a) b.classList.add('ok'); else if (j === i) b.classList.add('no'); });
+    const s = stats[q.t] || { c: 0, n: 0 }; s.n++; if (ok) s.c++; stats[q.t] = s; store.set(key, stats);
+    missed = ok ? missed.filter(id => id !== q.id) : missed.includes(q.id) ? missed : [...missed, q.id]; store.set(mkey, missed);
+    $('#pFb').innerHTML = `<div class="fb ${ok ? 'good' : 'badfb'}"><b>${ok ? 'Correct!' : 'Not quite.'}</b> ${esc(q.e)}</div><button class="pri" id="pNext">Next question →</button>`;
+    $('#pNext').onclick = next; $('#pNext').focus(); drawM(); drawChips();
+  };
+  $('#mReset').onclick = () => { stats = {}; missed = []; store.set(key, stats); store.set(mkey, missed); drawM(); drawChips(); };
+  drawM(); next();
+}
+
+function test(u, ub) {
+  const n = Math.min(25, u.qs.length + u.gq.length);
+  examView(ub, { key: u.id, title: `${u.title} unit test`, pool: () => u.qs.concat(C.genAll(u)), n, min: Math.max(10, Math.round(n * 1.2)), bucket: q => q.t, label: k => u.topics[k], desc: `Questions from every topic in ${esc(u.title)}.` });
+}
+
+/* ---------- FINALS ---------- */
+function final(s) {
+  setAccent(null);
+  tabs.innerHTML = `<a href="#home">← Units</a>` + B.semesters.map(x => `<a href="#final-${x.id}" class="${x === s ? 'on' : ''}">${esc(x.short)} final</a>`).join('');
+  const us = unitsIn(s), pool = us.flatMap(u => u.qs), d = C.daysUntil(s.final), fresh = () => us.flatMap(u => u.qs.concat(C.genAll(u)));
+  main.innerHTML = `<div class="wrap"><div class="crumb"><div><span class="muted">Final exam ${fmt(s.final)}${d >= 0 ? ` · ${plural(d, 'day')} away` : ''}</span><h2>${esc(s.name)} final practice</h2></div></div><div id="ub"></div></div>`;
+  if (!pool.length) { $('#ub').innerHTML = `<p class="empty">No units in this semester yet. Units dated ${fmt(s.start)} to ${fmt(s.cutoff)} are included automatically.</p>`; return; }
+  const names = Object.fromEntries(us.map(u => [u.id, `${u.num}: ${u.title}`]));
+  const n = Math.min(50, pool.length);
+  examView($('#ub'), { key: 'final_' + s.id, title: `${s.name} final`, pool: fresh, n, min: Math.max(10, Math.round(n * 1.2)), bucket: q => q.unit, label: k => names[k],
+    desc: `Cumulative, with questions spread evenly across ${us.map(u => esc(u.title)).join(', ')}.` });
+}
+
+/* ---------- EXAM ENGINE ---------- */
+function examView(box, cfg) {
+  if (ex && ex.cfg.key === cfg.key) { ex.box = box; drawEx(); return; }
+  const hist = store.get('hist_' + cfg.key, []);
+  const H = Array.isArray(hist) ? hist : [];
+  box.innerHTML = `<div class="grid2"><div class="panel"><p>${cfg.desc}</p><ul><li><b>${cfg.n} questions</b>, ${cfg.min}-minute timer, no hints until you submit.</li><li>A fresh mix every attempt. Flag questions to come back to.</li><li>You get a score, a breakdown, and an explanation for every question.</li><li>Ready when you score <b>90%+</b> twice in a row.</li></ul>${ex ? `<p class="warnline">Another exam is in progress. Starting this one ends it without a score.</p>` : ''}<button class="pri" id="startEx">Start</button></div>
+  <div class="panel soft"><h3>Past attempts</h3>${H.length ? H.slice(-8).reverse().map(h => `<div class="trow"><span>${esc(h.d)}</span>${bar(h.p, h.p < 70)}<span>${h.p}%</span></div>`).join('') : '<p class="muted">No attempts yet.</p>'}</div></div>`;
+  $('#startEx').onclick = () => startEx(box, cfg);
+}
+function startEx(box, cfg) {
+  clearInterval(tick);
+  ex = { cfg, box, qs: C.pickExam(typeof cfg.pool === 'function' ? cfg.pool() : cfg.pool, cfg.n, cfg.bucket).map(q => ({ q, opts: C.shuffle(q.o), ans: null, flag: false })), i: 0, end: Date.now() + cfg.min * 60000 };
+  tick = setInterval(timerTick, 500);
+  drawEx();
+}
+function timerTick() {
+  if (!ex) return;
+  const left = ex.end - Date.now();
+  if (left <= 0) { submitEx(true); return; }
+  const t = $('#timer');
+  if (t && ex.box.isConnected) { t.textContent = `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`; t.classList.toggle('low', left < 120000); }
+}
+function drawEx() {
+  const N = ex.qs.length, it = ex.qs[ex.i], done = ex.qs.filter(x => x.ans !== null).length;
+  ex.box.innerHTML = `<div class="grid2"><div class="panel"><div class="exhead"><b>Question ${ex.i + 1} of ${N}</b><span class="timer" id="timer" aria-live="off">--:--</span></div>
+  <div class="q">${esc(it.q.q)}</div>${figOf(it.q)}<div class="opts">${it.opts.map((o, j) => `<button class="opt ${it.ans === j ? 'pick' : ''}" data-j="${j}" aria-pressed="${it.ans === j}"><span class="key">${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}</div>
+  <div class="stepper"><button id="exPrev" ${ex.i ? '' : 'disabled'}>← Previous</button><button class="ghost" id="exFlag">${it.flag ? 'Unflag' : 'Flag for review'}</button><button class="pri" id="exNext">${ex.i < N - 1 ? 'Next →' : 'Review and submit'}</button></div></div>
+  <div class="panel soft"><b>${done} of ${N} answered</b><div class="navgrid">${ex.qs.map((x, k) => `<button data-k="${k}" class="${x.ans !== null ? 'ans' : ''} ${k === ex.i ? 'cur' : ''} ${x.flag ? 'flg' : ''}" aria-label="Question ${k + 1}${x.ans !== null ? ', answered' : ''}${x.flag ? ', flagged' : ''}">${k + 1}</button>`).join('')}</div>
+  <p class="muted">Filled = answered, red ring = flagged. You can leave this page; the timer keeps running.</p><button class="pri wide" id="exSub">Submit</button><div id="exWarn"></div></div></div>`;
+  $$('#ub .opt').forEach(b => b.addEventListener('click', () => { it.ans = +b.dataset.j; drawEx(); }));
+  $$('#ub .navgrid button').forEach(b => b.addEventListener('click', () => { ex.i = +b.dataset.k; drawEx(); }));
+  $('#exPrev').onclick = () => { if (ex.i > 0) { ex.i--; drawEx(); } };
+  $('#exFlag').onclick = () => { it.flag = !it.flag; drawEx(); };
+  $('#exNext').onclick = () => { if (ex.i < N - 1) { ex.i++; drawEx(); } else confirmSub(); };
+  $('#exSub').onclick = confirmSub;
+  timerTick();
+}
+function confirmSub() {
+  const left = ex.qs.filter(x => x.ans === null).length, fl = ex.qs.filter(x => x.flag).length;
+  $('#exWarn').innerHTML = `<div class="fb">${left ? `<b>${plural(left, 'question')} unanswered</b> (counted wrong). ` : ''}${fl ? `${fl} flagged. ` : ''}Submit now?<div class="stepper"><button class="pri" id="exYes">Yes, submit</button><button id="exNo">Keep working</button></div></div>`;
+  $('#exYes').onclick = () => submitEx(false); $('#exNo').onclick = () => { $('#exWarn').innerHTML = ''; };
+}
+function submitEx(timedOut) {
+  clearInterval(tick);
+  const { cfg, box } = ex;
+  const r = C.scoreExam(ex.qs, cfg.bucket);
+  ex = null;
+  const now = new Date();
+  const hist = store.get('hist_' + cfg.key, []);
+  const H = Array.isArray(hist) ? hist : [];
+  H.push({ d: now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), p: r.pct });
+  store.set('hist_' + cfg.key, H.slice(-30));
+  if (!box.isConnected) return;
+  box.innerHTML = `<div class="grid2"><div class="panel"><span class="muted">${esc(cfg.title)}${timedOut ? ' · time ran out' : ''}</span><div class="big">${r.pct}% <small>${r.grade}</small></div><p>${r.correct} of ${r.total} correct. ${r.pct >= 90 ? 'Excellent. Do one more attempt to confirm.' : r.pct >= 75 ? 'Solid. Review the weak areas, then retake.' : 'Keep going: re-read the lesson cards and practice the weak areas, then retake.'}</p>
+  ${r.weak.length ? `<div class="tip"><b>Focus next on:</b> ${r.weak.map(k => esc(cfg.label(k))).join(', ')}</div>` : ''}<div class="stepper"><button class="pri" id="again">Take a new one</button></div></div>
+  <div class="panel soft"><h3>Breakdown</h3>${Object.entries(r.by).map(([k, s]) => { const pp = Math.round(s.c / s.n * 100); return `<div class="trow"><span>${esc(cfg.label(k))}</span>${bar(pp, pp < 70)}<span>${s.c}/${s.n}</span></div>`; }).join('')}</div></div>
+  <h2 class="sec">Review every question</h2>${r.res.map((x, k) => `<div class="rev ${x.ok ? '' : 'miss'}"><span class="tag">${esc(cfg.label(cfg.bucket(x.q)))}</span><b class="${x.ok ? 'right' : 'wrong'}">${x.ok ? '✓ Correct' : '✗ ' + (x.ans === null ? 'Unanswered' : 'Incorrect')}</b><div class="q">${k + 1}. ${esc(x.q.q)}</div>${figOf(x.q)}
+  ${!x.ok && x.ans !== null ? `<div>Your answer: <span class="wrong">${esc(x.opts[x.ans])}</span></div>` : ''}<div>Correct answer: <span class="right">${esc(x.q.a)}</span></div><p class="muted">${esc(x.q.e)}</p></div>`).join('')}`;
+  $('#again').onclick = () => startEx(box, cfg);
+  scrollTo(0, 0);
+}
+
+/* ---------- ROUTING ---------- */
+function route() {
+  if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
+  const r = C.parseRoute(location.hash, B.units, B.semesters);
+  try {
+    if (r.view === 'unit') unit(r.unit, r.tab);
+    else if (r.view === 'final') final(r.sem);
+    else home();
+  } catch (e) {
+    console.error(e);
+    main.innerHTML = `<div class="wrap"><p class="empty">Something went wrong showing this page. <a href="#home">Back to all units</a></p></div>`;
+  }
+  scrollTo(0, 0);
+}
+window.GEOH_APP = { route, get exam() { return ex; }, get practice() { return pCur; } };
+(async () => {
+  const load = src => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(el); });
+  for (const f of B.unitFiles) { try { await load('units/' + f); } catch (e) { console.error(e.message); } }
+  const errs = C.validateCourse(B);
+  if (errs.length) console.warn('GeoH content problems:\n' + errs.join('\n'));
+  B.units.forEach(u => { u.qs = C.buildQs(u); u.gq = C.genEntries(u); });
+  addEventListener('hashchange', route);
+  route();
+  document.documentElement.dataset.ready = '1';
+})();
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoH · Honors Geometry</title>
+<meta name="description" content="GeoH: an Honors Geometry study app with lessons, interactive labs, flashcards, practice, unit tests and semester final practice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317191d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EGH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, encouraging study coach for a 9th/10th-grade Honors Geometry student; clear, never babyish
+   IDEA: a well-kept math binder: charcoal cover, white pages, a colored tab for each unit
+   COLOUR and TYPE: charcoal + white; each unit brings one color; Lexend headings, Source Sans 3 body */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16191d,#e9ecef);--muted:light-dark(#5a6270,#a3abb7);
+--line:light-dark(#e1e4e8,#2a2f36);--card:light-dark(#ffffff,#181b20);--soft:light-dark(#f4f5f7,#1c2026);
+--chrome:#17191d;--brand:#1e40af;--acc:var(--brand);
+--acc-ink:light-dark(color-mix(in srgb,var(--acc) 82%,#000),color-mix(in srgb,var(--acc) 55%,#fff));
+--acc-tint:light-dark(color-mix(in srgb,var(--acc) 10%,#fff),color-mix(in srgb,var(--acc) 22%,#121417));
+--good:light-dark(#1d7a43,#5fd38c);--bad:light-dark(#b42339,#ff7f92);--warn:#e8b021}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{margin:.3em 0 .8em}a{color:var(--acc-ink)}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{background:var(--chrome);color:#fff;padding-bottom:18px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}
+header.top h1{margin:0}header.top p{color:#c9ced6;margin:0;max-width:62ch}
+.brand{color:#fff;text-decoration:none}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--chrome);border-top:1px solid #ffffff1c;box-shadow:0 2px 12px #0004}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:none}
+nav.tabs a{flex:none;color:#d5d9df;text-decoration:none;padding:12px 15px;min-height:46px;font-weight:600;border-bottom:4px solid transparent}
+nav.tabs a:hover{color:#fff}
+nav.tabs a.on{color:#fff;border-color:color-mix(in srgb,var(--acc) 70%,#fff)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.soft{background:var(--soft);border-color:transparent}
+.muted{color:var(--muted);font-size:15px}.center{text-align:center;justify-content:center}
+.empty{background:var(--soft);border-radius:12px;padding:16px 18px;color:var(--muted)}
+.sec{margin-top:32px}
+button,.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover:not(:disabled){border-color:var(--acc)}
+.pri,a.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pri:hover:not(:disabled){filter:brightness(1.08)}
+.ghost{background:transparent}
+.wide{width:100%;justify-content:center}
+button:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tag{display:inline-block;font-size:13px;background:var(--acc-tint);color:var(--acc-ink);border-radius:999px;padding:2px 10px;margin-right:6px;font-weight:600}
+/* home */
+.resume{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:14px;padding:14px 18px;margin-bottom:28px}
+.resume b{display:block;font:700 20px Lexend,sans-serif}.resume .go{margin-left:auto;font-size:24px;color:var(--acc-ink)}
+.sem{margin-bottom:44px}.semhead{border-bottom:2px solid var(--line);margin-bottom:8px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin:16px 0 18px}
+.ucard{display:flex;gap:16px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);transition:border-color .2s,transform .2s}
+.ucard:hover,.ucard:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.ucard h3{margin:.15em 0 .25em;font-size:21px}
+.ubody{display:flex;flex-direction:column;flex:1}.sum{font-size:15.5px;line-height:1.45;margin-bottom:12px}
+.ustat{margin-top:auto;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.num{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:var(--acc);color:#fff;font:700 22px Lexend,sans-serif}
+.num.sm{width:48px;height:48px;font-size:18px;border-radius:12px}
+.finalrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+/* unit */
+.crumb{display:flex;gap:14px;align-items:center;margin-bottom:20px}.crumb h2{margin:0}
+.goals{background:var(--acc-tint);border-radius:14px;padding:16px 20px;margin-bottom:22px}
+.goals h3{color:var(--acc-ink);margin-bottom:.3em}.goals ul{margin:0;padding-left:1.2em;columns:2 300px;column-gap:32px}.goals li{margin:0 0 .35em;break-inside:avoid}
+.herobox{padding:10px;background:var(--soft);border:0}
+.herobox svg{width:100%;height:auto;display:block}
+.herobox .part{cursor:pointer;transition:filter .2s}
+.herobox .part.hi,.herobox .part:focus-visible{filter:drop-shadow(0 0 7px var(--warn)) brightness(1.12);outline:none}
+@media(max-width:520px){.herobox .lab{display:none}}
+.info h3{color:var(--acc-ink)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:14px}
+.lesson{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card);display:flex;flex-direction:column}
+.lesson ul{padding-left:1.15em;margin:.4em 0}.lesson li{margin:.3em 0}
+.lesson .ghost{margin-top:auto;align-self:flex-start}
+.tip{background:light-dark(#fff6da,#2b2612);border-radius:10px;padding:8px 12px;font-size:15px;margin:10px 0 12px}
+.eq{font-family:Lexend,sans-serif;font-size:clamp(16px,2.3vw,22px);background:var(--acc-tint);border-radius:12px;padding:12px 14px;text-align:center;margin:8px 0 4px}
+/* explore widgets */
+.stepper{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.sliders label{display:block;font-weight:600;margin-top:12px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+input[type=number]{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:11em}
+select{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.diag{width:100%;height:auto;display:block}
+#oSvg{max-height:300px}
+.diag .st{opacity:.1;transition:opacity .35s}.diag .st.show{opacity:1}
+.big{font:700 clamp(36px,6vw,56px)/1.05 Lexend,sans-serif;color:var(--acc-ink)}.big small{font-size:.5em;margin-left:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
+.stat{background:var(--acc-tint);border-radius:12px;padding:10px 12px;font-size:15px}.stat b{display:block;font:700 26px Lexend,sans-serif;color:var(--acc-ink)}
+@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-28px);opacity:0}}
+.bub{animation:rise 2.4s linear forwards}
+/* flashcards */
+.card3d{perspective:1200px;max-width:640px;margin:0 auto}
+.flip{position:relative;height:280px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.f{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;padding:24px;text-align:center}
+.front{background:var(--acc);color:#fff;font:700 clamp(24px,4vw,34px) Lexend,sans-serif}
+.back{background:var(--card);border:2px solid var(--acc);transform:rotateY(180deg);font-size:19px}
+/* questions */
+.q{font-size:19px;font-weight:600;margin:8px 0 14px}
+.qfig{margin:0 0 14px}.qfig svg,.lesson svg.qsvg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto;color:var(--ink)}.qsvg text{paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.rev .qfig svg{max-width:300px;margin:0}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;width:100%;padding:10px 14px;font-weight:400;justify-content:flex-start}
+.opt .key{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);font-weight:700;font-size:14px}
+.opt.ok{background:light-dark(#e2f4e8,#173a24);border-color:var(--good);font-weight:700}
+.opt.no{background:light-dark(#fce6ea,#3d1820);border-color:var(--bad)}
+.opt.pick{border:2px solid var(--acc);background:var(--acc-tint)}
+.opt.pick .key{background:var(--acc);color:#fff}
+.fb{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.fb.good{border-left:0;background:light-dark(#e2f4e8,#173a24)}.fb.badfb{background:light-dark(#fce6ea,#3d1820)}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.trow{display:grid;grid-template-columns:minmax(6em,10em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.trow span:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.exhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.timer{font:700 24px Lexend,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}.timer.low{color:var(--bad)}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin:10px 0}
+.navgrid button{min-height:42px;padding:0;font-size:14px;justify-content:center}
+.navgrid .ans{background:var(--acc-tint);border-color:var(--acc)}.navgrid .cur{outline:3px solid var(--warn)}.navgrid .flg{box-shadow:inset 0 0 0 2px var(--bad)}
+.warnline{color:var(--bad);font-weight:600}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.right{color:var(--good);font-weight:700}.wrong{color:var(--bad);font-weight:700}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.ucard{padding:14px}.num{width:48px;height:48px;font-size:18px}.trow{grid-template-columns:minmax(5em,8em) minmax(0,1fr) 3.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+noscript p{padding:20px}
+</style>
+<script src="core.js"></script>
+<script src="fig.js"></script>
+<script src="course.js"></script>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <h1><a class="brand" href="#home">GeoH</a></h1>
+  <p>Honors Geometry, one unit at a time: learn it, try it in the lab, drill it, then prove it on a unit test and the semester final.</p>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+<main id="app" class="band"><noscript><p>GeoH needs JavaScript turned on.</p></noscript></main>
+<footer class="band"><div class="wrap">Progress is saved on this device and browser only. Content follows the class unit review guides for Honors Geometry; when the teacher's notes disagree, go with the teacher.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
