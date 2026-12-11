@@ -35,7 +35,7 @@
   /* Turn a unit's raw question rows [topic, prompt, options, explanation] into objects.
      The first option is always the correct answer in the source data; it is shuffled at display time. */
   function buildQs(unit) {
-    return (unit.questions || []).map(([t, q, o, e, fig], i) => ({ id: unit.id + '-' + i, unit: unit.id, t, q, o, a: o[0], e, fig }));
+    return (unit.questions || []).map(([t, q, o, e, fig, flag], i) => ({ id: unit.id + '-' + i, unit: unit.id, t, q, o, a: o[0], e, fig, flag }));
   }
 
   /* Pick n questions, rotating across buckets (topics or units) so every bucket is represented.
@@ -399,7 +399,13 @@
     return A.every((v, i) => Math.abs(v - U[i]) <= Math.max(0.011, Math.abs(v) * 1e-4));
   }
 
-  const api = { TABS, REASONS, REASON_GROUPS, sameGroup, proofHTML, proofGens, typeable, checkAnswer, numsIn, shuffle, semOf, unitsIn, buildQs, pickExam, gradeOf, scoreExam, nextPractice, notePracticed, distinct4, genEntries, genQ, genAll, deckGot, deckAgain, mastery, parseRoute, daysUntil, makeStore, validateUnit, validateCourse };
+  /* attach a "check with your teacher" note to the hand-written question whose prompt starts with `start` */
+  function flagQ(questions, start, note) {
+    const row = questions.find(r => r[1].startsWith(start));
+    if (!row) throw new Error('flagQ: no question starts with ' + start);
+    row[5] = note;
+  }
+  const api = { flagQ, TABS, REASONS, REASON_GROUPS, sameGroup, proofHTML, proofGens, typeable, checkAnswer, numsIn, shuffle, semOf, unitsIn, buildQs, pickExam, gradeOf, scoreExam, nextPractice, notePracticed, distinct4, genEntries, genQ, genAll, deckGot, deckAgain, mastery, parseRoute, daysUntil, makeStore, validateUnit, validateCourse };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.GEOH_CORE = api;
 })(typeof window !== 'undefined' ? window : globalThis);

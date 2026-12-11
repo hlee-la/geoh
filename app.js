@@ -5,7 +5,8 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = C.makeStore(() => window.localStorage);
 const main = $('#app'), tabs = $('#tabs');
-const figOf = q => q && q.fig ? `<div class="qfig">${q.fig}</div>` : '';
+const figOf = q => (q && q.fig ? `<div class="qfig">${q.fig}</div>` : '') + (q && q.flag ? `<p class="qflag">⚑ <b>Check with your teacher:</b> ${esc(q.flag)}</p>` : '');
+const flagBox = (list, title) => list && list.length ? `<div class="flagbox"><h3>⚑ ${title}</h3><ul>${list.map(f => `<li>${f}</li>`).join('')}</ul></div>` : '';
 const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const semOf = u => C.semOf(u, B.semesters);
@@ -51,6 +52,7 @@ function learn(u, ub) {
   const T = u.teach || {};
   const steps = u.lessons.map(([k, t]) => `<a class="lstep${mine[k] ? ' ok' : ''}" href="#les-${k}" data-jump="${k}"><b>${mine[k] ? '✓' : t.split('.')[0]}</b>${esc(t.replace(/^\d+\.\s*/, ''))}</a>`).join('');
   ub.innerHTML = (u.goals ? `<div class="goals"><h3>By the end of this unit you can</h3><ul>${u.goals.map(g => `<li>${g}</li>`).join('')}</ul></div>` : '') +
+    flagBox(u.flags, 'Check with your teacher') +
     `<h2 class="sec">Lesson path</h2><p class="muted">Go in order: read the lesson, walk through the example, then answer both quick checks to earn the ✓. When every lesson has a ✓, try the lab, flashcards and practice.</p><nav class="lpath" aria-label="Lessons">${steps}</nav>` +
     `<div class="lessons">${u.lessons.map(([k, t, h, tip]) => {
       const tc = T[k];
@@ -225,7 +227,7 @@ function final(s) {
   setAccent(null);
   tabs.innerHTML = `<a href="#home">← Units</a>` + B.semesters.map(x => `<a href="#final-${x.id}" class="${x === s ? 'on' : ''}">${esc(x.short)} final</a>`).join('');
   const us = unitsIn(s), pool = us.flatMap(u => u.qs), d = C.daysUntil(s.final), fresh = () => us.flatMap(u => u.qs.concat(C.genAll(u)));
-  main.innerHTML = `<div class="wrap"><div class="crumb"><div><span class="muted">Final exam ${fmt(s.final)}${d >= 0 ? ` · ${plural(d, 'day')} away` : ''}</span><h2>${esc(s.name)} final practice</h2></div></div><div id="ub"></div></div>`;
+  main.innerHTML = `<div class="wrap"><div class="crumb"><div><span class="muted">Final exam ${fmt(s.final)}${d >= 0 ? ` · ${plural(d, 'day')} away` : ''}</span><h2>${esc(s.name)} final practice</h2></div></div>${flagBox(s.flags, 'Check with your teacher')}<div id="ub"></div></div>`;
   if (!pool.length) { $('#ub').innerHTML = `<p class="empty">No units in this semester yet. Units dated ${fmt(s.start)} to ${fmt(s.cutoff)} are included automatically.</p>`; return; }
   const names = Object.fromEntries(us.map(u => [u.id, `${u.num}: ${u.title}`]));
   const n = Math.min(50, pool.length);

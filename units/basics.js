@@ -177,6 +177,8 @@ const PROOFS = [
     steps: [['AB = CD', 'Given'], ['AB + BC = CD + BC', 'Addition Property of Equality'], ['AB + BC = AC and BC + CD = BD', 'Segment Addition Postulate'], ['AC = BD', 'Substitution Property']] }
 ];
 
+C.flagQ(Q, '"If you are lactose intolerant', 'this is from review #2b. Kenzie marked it false using a lactase-pill counterexample. That reasoning is correct logic, but confirm the answer your teacher expects.');
+
 const GENS = [
 ['sequences', r => {
   const j = ri(r, 2, 15), k = j + ri(r, 3, 7), d = nz(r, -40, 40) / pk(r, [1, 2, 4, 10]), aj = ri(r, -300, 300), ak = aj + d * (k - j);
@@ -243,6 +245,10 @@ GEOH.units.push({
   summary: 'Naming points, lines, planes, rays and angles; converses and counterexamples; arithmetic and geometric sequences; midpoints, bisectors and algebraic proofs.',
   goals: ['Name lines, rays, segments and angles correctly, and spot collinear and coplanar points', 'Write a converse, judge true or false, and give a real counterexample', 'Find d or r from any two terms (no guess and check) and write an explicit formula', 'Use segment addition, midpoints and angle bisectors, and check quadratic answers', 'Write two-column proofs with the properties of equality and definitions'],
   topics: { naming: 'Points, lines & planes', logic: 'Conditionals & logic', sequences: 'Sequences', segments: 'Segments & midpoints', angles: 'Angles & bisectors', proofs: 'Algebraic proofs' },
+  flags: [
+    '<b>Review #2e (which statement is a definition):</b> a definition must be true in both directions. As worded, none of 2a–2d is true both ways (2b depends on the lactase-pill counterexample). Ask which answer the teacher wants.',
+    '<b>Review #1 diagram:</b> the app redraws it from the scan, with X, Y, Z on one line in plane g and P above the plane. If your copy looks different, go by your copy.',
+    '<b>Reason names in proofs:</b> the app uses common names (Substitution Property, Definition of congruent angles, ...). Use your teacher\'s exact wording on the test; close equivalents are accepted in Fill in the reasons.'],
   lessons: LESSONS, teach: TEACH, cards: CARDS, questions: Q, gens: GENS.concat(C.proofGens(PROOFS, 'proofs')), proofs: PROOFS,
   explore: { label: 'Sequence solver', html: EXPLORE, init() {
     const go = () => {

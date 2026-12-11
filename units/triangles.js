@@ -167,6 +167,9 @@ const PROOFS = [
     steps: [['AC ≅ BD; AD ≅ BC', 'Given'], ['DC ≅ CD', 'Reflexive Property of Congruence'], ['△ADC ≅ △BCD', 'SSS'], ['∠ACD ≅ ∠BDC', 'CPCTC'], ['XD ≅ XC', 'Converse of the Base Angles Theorem'], ['△DXC is isosceles', 'Definition of isosceles triangle']] }
 ];
 
+C.flagQ(Q, 'Isosceles △QRS has QR = QS', 'this is review #11 as read from the scan (tick marks on QR and QS, ∠R = 68°). If the marks are on different sides on your sheet, the answer changes.');
+C.flagQ(Q, 'In △ABC, m∠B = 102°', 'review #10 as read from the scan (∠B = 102°, ∠C = 39°, AB = 13 cm). Double-check the numbers on your sheet.');
+
 const GENS = [
 ['angles', r => {
   const A = ri(r, 25, 85), B = ri(r, 25, 175 - A - 20), X = 180 - A - B;
@@ -220,6 +223,11 @@ GEOH.units.push({
   summary: 'Triangle angle sum and exterior angles, isosceles and equilateral triangles, the triangle inequality, SSS/SAS/ASA/AAS/HL and CPCTC proofs.',
   goals: ['Find missing angles with the angle sum and the Exterior Angle Theorem, and check quadratic answers', 'Use the Base Angles Theorem and its converse in isosceles and equilateral triangles', 'Decide if three lengths make a triangle and find the range of a third side', 'Choose SSS, SAS, ASA, AAS or HL, and spot the reflexive side or vertical angles', 'Finish a proof with CPCTC and the right definition or converse'],
   topics: { angles: 'Triangle angles', isosceles: 'Isosceles & equilateral', inequality: 'Triangle inequality', congruence: 'Congruence shortcuts', proofs: 'Congruence proofs & CPCTC' },
+  flags: [
+    '<b>Review #11:</b> the app reads the tick marks as QR ≅ QS. If they are on other sides on your sheet, rework it with the Base Angles Theorem.',
+    '<b>Review #1–#4 and #8</b> (angle chases with letters p, q, r, x, y) are not copied exactly because the scanned diagrams were hard to read. The app has the same kinds of problems; check those answers against your sheet.',
+    '<b>Review #22, #24 and #25</b> proofs: #22 is in the app as a question about its last steps; #24 and #25 are not included (their diagrams were unclear). Practice them from the paper.',
+    '<b>Shortcut names:</b> some teachers call AAS "SAA". It is the same shortcut.'],
   lessons: LESSONS, teach: TEACH, cards: CARDS, questions: Q, gens: GENS.concat(C.proofGens(PROOFS, 'proofs')), proofs: PROOFS,
   explore: { label: 'Triangle builder', html: EXPLORE, init() {
     const draw = () => {

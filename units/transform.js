@@ -168,6 +168,9 @@ const Q = [
     g([pre(A), img(out, ['F', 'E', 'D'])])];
 }
 
+for (const s of ['The rule (x, y) → (−x, y + 1) can', 'The rule (x, y) → (x − 2, −y) can', 'The rule (x, y) → (−x + 2, −y) can', 'The rule (x, y) → (y − 1, x + 2) can'])
+  C.flagQ(Q, s, 'more than one pair of steps can be correct for review #18–#21 (for example, translating first works too if the translation is adjusted). Ask how your teacher wants these written.');
+
 const ROT_REF = BASIC;
 const GENS = [
 ['apply', r => {
@@ -223,6 +226,10 @@ GEOH.units.push({
   summary: 'Coordinate rules for translations, rotations and reflections; naming a transformation from a picture; compositions; congruence with rigid motions.',
   goals: ['Write and apply the rule for any translation, rotation about the origin or reflection', 'Name the transformation that maps a figure onto its image', 'Find the single transformation that replaces two reflections', 'Split a single rule into two steps, and combine two steps into one rule', 'Use two rigid motions to show two triangles are congruent'],
   topics: { rules: 'Coordinate rules', apply: 'Applying rules', identify: 'Naming transformations', compose: 'Compositions', congruence: 'Congruence by rigid motions' },
+  flags: [
+    '<b>Rotation direction:</b> the app treats a rotation with no direction as counterclockwise, which is the usual convention. If a test question just says "rotate 90°", check which way your teacher means.',
+    '<b>Review #18–#21 (write a rule as two steps):</b> there is usually more than one right answer. The app shows one; ask whether the teacher wants a specific order.',
+    '<b>Review #1–#14 graphs:</b> the scanned triangles were hard to read exactly, so the app uses its own coordinates for the same kinds of questions.'],
   lessons: LESSONS, teach: TEACH, cards: CARDS, questions: Q, gens: GENS,
   explore: { label: 'Transformation lab', html: EXPLORE, init() {
     const S1 = [['none', T(1, 0, 0, 1)], ...BASIC];

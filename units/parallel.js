@@ -211,6 +211,11 @@ GEOH.units.push({
   summary: 'Linear pairs, vertical, complementary and supplementary angles; transversal angle pairs; parallel-line proofs; slopes of parallel and perpendicular lines.',
   goals: ['Use linear pairs, vertical angles, complements and supplements to find missing angles', 'Name corresponding, alternate interior, alternate exterior and same-side interior angles', 'Solve for x when parallel lines create congruent or supplementary angles', 'Choose the theorem or its converse as the reason in a proof', 'Write equations of parallel and perpendicular lines'],
   topics: { pairs: 'Angle pairs', transversal: 'Transversals', proofs: 'Parallel-line proofs', slopes: 'Parallel & perpendicular slopes' },
+  flags: [
+    '<b>Angle numbers:</b> the app\'s transversal diagram numbers angles 1–4 at the top crossing and 5–8 at the bottom (upper-left, upper-right, lower-left, lower-right). Worksheet diagrams may number them differently, so always go by the picture, not the number.',
+    '<b>Review #10, #11 and #12</b> (proofs with several parallel lines) are not copied into the app because their diagrams were hard to read in the scan. Practice those from the paper. The app\'s parallel-line proofs cover the same theorems.',
+    '<b>Review #13 and #14</b> are rebuilt with the app\'s own angle labels (4 and 5 beside ∠1 for #13; ∠6 for the interior angle in #14). The steps match, but the numbers may not match your sheet.',
+    '<b>Straight-angle step:</b> some teachers write "Angle Addition Postulate" and others "Definition of a straight angle" or "Linear Pair Postulate" for angles that make a straight line. Use your teacher\'s choice.'],
   lessons: LESSONS, teach: TEACH, cards: CARDS, questions: Q, gens: GENS.concat(C.proofGens(PROOFS, 'proofs')), proofs: PROOFS,
   explore: { label: 'Transversal lab', html: EXPLORE, init() {
     const opts = PAIRS.flatMap(([n, list, rel, why]) => list.map(([a, b]) => ({ n, a, b, rel, why })));
