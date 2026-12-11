@@ -47,21 +47,47 @@ function unit(u, tab) {
 }
 
 function learn(u, ub) {
+  const done = store.get('learned', {}), mine = done[u.id] = done[u.id] || {};
+  const T = u.teach || {};
+  const steps = u.lessons.map(([k, t]) => `<a class="lstep${mine[k] ? ' ok' : ''}" href="#les-${k}" data-jump="${k}"><b>${mine[k] ? '✓' : t.split('.')[0]}</b>${esc(t.replace(/^\d+\.\s*/, ''))}</a>`).join('');
   ub.innerHTML = (u.goals ? `<div class="goals"><h3>By the end of this unit you can</h3><ul>${u.goals.map(g => `<li>${g}</li>`).join('')}</ul></div>` : '') +
-    (u.hero ? `<div class="grid2"><div class="panel herobox">${u.hero}</div><div class="panel info" id="info" aria-live="polite"></div></div><div class="chips" id="partChips" aria-label="Diagram parts"></div>` : '') +
-    `<h2 class="sec">The big ideas</h2><div class="lessons">${u.lessons.map(([k, t, h, tip]) => `<article class="lesson"><h3>${t}</h3>${h}<div class="tip"><b>Exam tip:</b> ${tip}</div><button class="ghost" data-go="${k}">Practice this topic →</button></article>`).join('')}</div>`;
-  if (u.hero && u.parts) {
-    const show = p => {
-      $$('.herobox .part').forEach(g => g.classList.toggle('hi', g.dataset.p === p));
-      $$('#partChips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.p === p));
-      const [t, d] = u.parts[p];
-      $('#info').innerHTML = `<span class="muted">Tap any part of the diagram</span><h3>${t}</h3><p>${d}</p>`;
-    };
-    $('#partChips').innerHTML = Object.keys(u.parts).map(k => `<button class="chip" data-p="${k}" aria-pressed="false">${u.parts[k][0].split(' (')[0]}</button>`).join('');
-    $$('.herobox .part').forEach(g => { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.addEventListener('click', () => show(g.dataset.p)); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(g.dataset.p); } }); });
-    $$('#partChips .chip').forEach(c => c.addEventListener('click', () => show(c.dataset.p)));
-    show(u.defaultPart || Object.keys(u.parts)[0]);
-  }
+    `<h2 class="sec">Lesson path</h2><p class="muted">Go in order: read the lesson, walk through the example, then answer both quick checks to earn the ✓. When every lesson has a ✓, try the lab, flashcards and practice.</p><nav class="lpath" aria-label="Lessons">${steps}</nav>` +
+    `<div class="lessons">${u.lessons.map(([k, t, h, tip]) => {
+      const tc = T[k];
+      const ex = tc && tc.ex ? `<div class="worked"><h4>Worked example: ${esc(tc.ex[0])}</h4><p class="wq">${esc(tc.ex[1])}</p><ol class="wsteps">${tc.ex[2].map(st => `<li hidden>${esc(st)}</li>`).join('')}</ol><p class="wans" hidden><b>Answer:</b> ${esc(tc.ex[3])}</p><button class="ghost wnext">Show step 1 of ${tc.ex[2].length}</button></div>` : '';
+      const ck = tc && tc.check ? `<div class="qcheck"><h4>Check yourself</h4>${tc.check.map((c, i) => `<div class="qc" data-i="${i}"><p>${esc(c[0])}</p><div class="qcopts">${C.shuffle(c[1].map((o, j) => [o, j]), Math.random).map(([o, j]) => `<button class="qco" data-ok="${j === 0 ? 1 : 0}">${esc(o)}</button>`).join('')}</div><p class="qcfb" aria-live="polite"></p></div>`).join('')}</div>` : '';
+      return `<article class="lesson" id="les-${k}" data-k="${k}"><h3>${mine[k] ? '<span class="lok" title="Done">✓</span> ' : ''}${t}</h3>${h}<div class="tip"><b>Exam tip:</b> ${tip}</div>${ex}${ck}<button class="ghost" data-go="${k}">Practice this topic →</button></article>`;
+    }).join('')}</div>`;
+  $$('.worked').forEach(w => {
+    const items = [...w.querySelectorAll('.wsteps li')], btn = w.querySelector('.wnext');
+    let n = 0;
+    const ans = w.querySelector('.wans');
+    btn.addEventListener('click', () => {
+      if (n >= items.length) { items.forEach(i => { i.hidden = true; }); ans.hidden = true; n = 0; btn.textContent = `Show step 1 of ${items.length}`; return; }
+      items[n].hidden = false; n++;
+      if (n < items.length) btn.textContent = `Show step ${n + 1} of ${items.length}`;
+      else { ans.hidden = false; btn.textContent = 'Hide steps and try it yourself'; }
+    });
+  });
+  $$('.lesson').forEach(a => {
+    const k = a.dataset.k, tc = T[k];
+    a.querySelectorAll('.qc').forEach(q => {
+      const c = tc.check[+q.dataset.i];
+      q.querySelectorAll('.qco').forEach(b => b.addEventListener('click', () => {
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('.qco').forEach(x => x.classList.remove('bad'));
+        b.classList.add(ok ? 'good' : 'bad');
+        if (ok) { q.dataset.solved = '1'; q.querySelectorAll('.qco').forEach(x => { x.disabled = true; }); }
+        q.querySelector('.qcfb').innerHTML = `<b>${ok ? 'Yes!' : 'Not quite, try again.'}</b> ${ok ? esc(c[2]) : ''}`;
+        if ([...a.querySelectorAll('.qc')].every(x => x.dataset.solved) && !mine[k]) {
+          mine[k] = true; store.set('learned', done);
+          a.querySelector('h3').insertAdjacentHTML('afterbegin', '<span class="lok" title="Done">✓</span> ');
+          const st = $(`.lstep[data-jump="${k}"]`); if (st) { st.classList.add('ok'); st.querySelector('b').textContent = '✓'; }
+        }
+      }));
+    });
+  });
+  $$('[data-jump]').forEach(l => l.addEventListener('click', e => { e.preventDefault(); const el = $('#les-' + l.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $$('[data-go]').forEach(b => b.addEventListener('click', () => { pTopic[u.id] = b.dataset.go; location.hash = `u-${u.id}-practice`; }));
 }
 

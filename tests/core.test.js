@@ -405,3 +405,20 @@ test('hero diagrams and explore HTML are well-formed enough to render', () => {
     }
   }
 });
+
+test('every lesson has a worked example and two well-formed quick checks', () => {
+  for (const u of COURSE.units) {
+    for (const [k] of u.lessons) {
+      const t = u.teach && u.teach[k];
+      assert.ok(t, `${u.id}: lesson ${k} has no teach entry`);
+      assert.ok(Array.isArray(t.ex) && t.ex.length === 4 && t.ex[2].length >= 3, `${u.id}/${k}: worked example shape`);
+      assert.equal(t.check.length, 2, `${u.id}/${k}: two checks`);
+      for (const [q, o, e] of t.check) {
+        assert.equal(o.length, 4, `${u.id}/${k}: ${q}`);
+        assert.equal(new Set(o).size, 4, `${u.id}/${k}: duplicate options in ${q}`);
+        assert.ok(q && e, `${u.id}/${k}: empty text`);
+      }
+    }
+    for (const k of Object.keys(u.teach || {})) assert.ok(u.lessons.some(l => l[0] === k), `${u.id}: teach entry ${k} has no lesson`);
+  }
+});
